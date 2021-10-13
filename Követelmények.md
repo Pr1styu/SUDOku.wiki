@@ -40,7 +40,7 @@ A felhasználók tevékenységét naplózni kell.
 ### Megszemélyesítés (spoofing)
 
 Egy felhasználó megpróbál egy másikat törölni, pedig nem adminisztrátor.
-Hamisítás (tampering)
+### Hamisítás (tampering)
 
 
 ### Tevékenységek letagadása (repudiation)
