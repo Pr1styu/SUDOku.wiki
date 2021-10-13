@@ -1,3 +1,4 @@
+# Bevezetés
 # Funkcionális követelmények
 felhasználó: regisztrál, bejelentkezik, feltölt, letölt, keres, adatait módosítja, megjegyzést ír
 admin (spec. felhasználó): mások adatait módosítani tudja, törölni tud felhasználókat
