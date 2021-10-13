@@ -1,33 +1,33 @@
-Funkcionális követelmények
+# Funkcionális követelmények
 felhasználó: regisztrál, bejelentkezik, feltölt, letölt, keres, adatait módosítja, megjegyzést ír
 admin (spec. felhasználó): mások adatait módosítani tudja, törölni tud felhasználókat
 
-Biztonsági követelmények és célok
+# Biztonsági követelmények és célok
 //4 kategóriába sorolhatjuk őket, CIA és AAA… 
 
-Bizalmasság (confidentiality)
+## Bizalmasság (confidentiality)
 A felhasználók személyes adatait csak ők maguk és az adminisztrátorok nézhetik meg. Az adminisztrátorok számára biztosítani kell a megismerhetőséget, moderációs okok miatt.
 
-Integritás (integrity)
+## Integritás (integrity)
 felhasználók csak a saját személyes adataikat módosíthatják
 
-Elérhetőség (availability)
+## Elérhetőség (availability)
 
 
 
-Autentikáció (authentication)
+## Autentikáció (authentication)
 képeket fel- és letölteni csak bejelentkezés után lehet
 
-Autorizáció (authorization)
+## Autorizáció (authorization)
 más felhasználó törlése vagy adatainak módosítása szerepkörhöz kötött
 
-Auditálás (auditing)
+## Auditálás (auditing)
 A felhasználók tevékenységét naplózni kell.
 
-Threat assessment
+## Threat assessment
 //STRIDE keretrendszer blabla szöveg helye
 
-Assetek megállapítása
+# Assetek megállapítása
 //fizikai, emberi, logikai
 
 
@@ -36,21 +36,21 @@ Assetek megállapítása
 Támadó modell kidolgozása
 //ez a STRIDE; támadási szcenáriúk = abuse use casek; jó lenne minden kategóriához találni legalább egyet
 
-Megszemélyesítés (spoofing)
+## Megszemélyesítés (spoofing)
 
 Egy felhasználó megpróbál egy másikat törölni, pedig nem adminisztrátor.
 Hamisítás (tampering)
 
 
-Tevékenységek letagadása (repudiation)
+## Tevékenységek letagadása (repudiation)
 
 
-Információ szivárgás (information disclosure)
+## Információ szivárgás (information disclosure)
 
 
-Szolgáltatás-megtagadás (denial of service)
+## Szolgáltatás-megtagadás (denial of service)
 
 
-Jogosultsági szint emelése(elevation of privilege)
+## Jogosultsági szint emelése(elevation of privilege)
 
-Biztonsági funkcionalitások
+# Biztonsági funkcionalitások
