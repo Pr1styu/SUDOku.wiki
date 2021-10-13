@@ -37,21 +37,21 @@ A felhasználók tevékenységét naplózni kell.
 ## Támadó modell kidolgozása
 //ez a STRIDE; támadási szcenáriúk = abuse use casek; jó lenne minden kategóriához találni legalább egyet
 
-## Megszemélyesítés (spoofing)
+### Megszemélyesítés (spoofing)
 
 Egy felhasználó megpróbál egy másikat törölni, pedig nem adminisztrátor.
 Hamisítás (tampering)
 
 
-## Tevékenységek letagadása (repudiation)
+### Tevékenységek letagadása (repudiation)
 
 
-## Információ szivárgás (information disclosure)
+### Információ szivárgás (information disclosure)
 
 
-## Szolgáltatás-megtagadás (denial of service)
+### Szolgáltatás-megtagadás (denial of service)
 
 
-## Jogosultsági szint emelése(elevation of privilege)
+### Jogosultsági szint emelése(elevation of privilege)
 
 # Biztonsági funkcionalitások
