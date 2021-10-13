@@ -28,7 +28,7 @@ A felhasználók tevékenységét naplózni kell.
 # Threat assessment
 //STRIDE keretrendszer blabla szöveg helye
 
-## # Assetek megállapítása
+## Assetek megállapítása
 //fizikai, emberi, logikai
 
 
