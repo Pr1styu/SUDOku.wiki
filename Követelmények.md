@@ -7,7 +7,7 @@ admin (spec. felhasználó): mások adatait módosítani tudja, törölni tud fe
 //4 kategóriába sorolhatjuk őket, CIA és AAA… 
 
 ## Bizalmasság (confidentiality)
-A felhasználók személyes adatait csak ők maguk és az adminisztrátorok nézhetik meg. Az adminisztrátorok számára biztosítani kell a megismerhetőséget, moderációs okok miatt.
+* A felhasználók személyes adatait csak ők maguk és az adminisztrátorok nézhetik meg. Az adminisztrátorok számára biztosítani kell a megismerhetőséget, moderációs okok miatt.
 
 ## Integritás (integrity)
 * A felhasználók csak a saját személyes adataikat módosíthatják.
