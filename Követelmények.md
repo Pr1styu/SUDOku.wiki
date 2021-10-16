@@ -39,7 +39,7 @@ A use case-ek alapján megállapíthatjuk a megvalósításukhoz szükséges ass
 
 A logikai assetek meghatározásához végig kell gondolnunk az egyes use case-ek megvalósításához szükséges adatfolyamot. Távoli elérést a rendszerhez biztosítaní kell, ezért a rendszer felületét böngészőben fogjuk megjeleníteni a felhasználók számára. Mivel minden tevékenység bejelentkezéshez kötött, szükség lesz egy autentikációt megvalósító komponensre. Ennek a komponensnek szüksége van a felhasználók, ezt egy adatbázisban fogjuk tárolni. A felhasználóknak biztosítani kell, hogy megnézhessék, szükség esetén módosíthassák az adataikat. A felhasználók feltölthetnek, letölthetnek CAFF fájlokat, és kommenteket is fűzhetnek az oldalon lévő CAFF fájlokhoz. Ezeket egy külön adatbázisban fogjuk tárolni. Az adatbázisok összeköttetését a webszerverrel és az authentikációs modullal külön logikai komponensek fogják végezni.
 
-Az adminisztrátoroknak ugyanarra van szükségük, mint a felhasználóknak.
+Az adminisztrátoroknak ugyanarra az assetekre van szükségük, mint a felhasználóknak.
 A webszerver az authentikációs komponens rendelkezni fog beépített logolással, így minden tevékenység visszakövethető.
 A következő diagrammon látható a rendszer adatfolyam ábrája.
 
@@ -50,7 +50,9 @@ A támadó modell kidolgozásához számba kell vennünk az egyes assetek potenc
 
 ### Megszemélyesítés (spoofing)
 
-Egy felhasználó megpróbál egy másikat törölni, pedig nem adminisztrátor.
+* Egy felhasználó megpróbál egy másikat törölni, pedig nem adminisztrátor.
+* Egy felhasználó megpróbál egy másik felhasználó adataihoz hozzáférni, pedig nem adminisztrátor
+
 ### Hamisítás (tampering)
 
 
@@ -67,9 +69,9 @@ Egy felhasználó megpróbál egy másikat törölni, pedig nem adminisztrátor.
 
 # Biztonsági funkcionalitások
 
-A biztonsági követelmények kielégítéséhez többféle biztonsági funkcionalitást kell megterveznünk, implementálnunk és tesztelnünk. A szükséges biztonsági funkcionalitások listáját a biztonsági követelmények és abuse case-ek elemzésével kaphatjuk meg.
+A biztonsági követelmények kielégítéséhez többféle biztonsági funkcionalitást kell megterveznünk, implementálnunk és tesztelnünk. A szükséges biztonsági funkcionalitások listáját a biztonsági követelmények és abuse case-ek elemzésével kaptuk meg.
 
-Először is, a tanulmányi rendszer használatához autentikációt kell megvalósítanunk. Általánosságban az autentikáció lehet jelszó alapú, hardver token alapú vagy biometrikus azonosításra épülő autentikáció. Mivel a tervezett rendszerrel böngészőn keresztül léphetnek interakcióba a felhasználók, érdemes jelszó alapú autentikációt választani.
+Először is, a rendszer használatához autentikációt kell megvalósítanunk. A tervezett rendszerrel böngészőn keresztül léphetnek interakcióba a felhasználók és adminisztrátorok, érdemes jelszó alapú autentikációt választani. A webszerver és a authentikációs komponens, a felhasználók és az adminisztrátorok közötti adatcserét titkosítaní kell a személyes adatok védelme érdekében.
 
 A felhasználókhoz kétféle szerepkört tudunk meghatározni: felhasználó és adminisztrátor. Az egyes tevékenységek csak bizonyos szerepkörbe tartozó felhasználók számára elérhetőek, ezért a tevékenységek elvégzése előtt ellenőriznünk kell, hogy az adott felhasználó jogosult-e, pl. az adott tárgyra osztályzatot beírni. Ehhez szerep alapú autorizációs mechanizmust kell implementálnunk.
 
