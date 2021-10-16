@@ -39,7 +39,9 @@ A use case-ek alapján megállapíthatjuk a megvalósításukhoz szükséges ass
 
 A logikai assetek meghatározásához végig kell gondolnunk az egyes use case-ek megvalósításához szükséges adatfolyamot. Távoli elérést a rendszerhez biztosítaní kell, ezért a rendszer felületét böngészőben fogjuk megjeleníteni a felhasználók számára. Mivel minden tevékenység bejelentkezéshez kötött, szükség lesz egy autentikációt megvalósító komponensre. Ennek a komponensnek szüksége van a felhasználók, ezt egy adatbázisban fogjuk tárolni. A felhasználóknak biztosítani kell, hogy megnézhessék, szükség esetén módosíthassák az adataikat. A felhasználók feltölthetnek, letölthetnek CAFF fájlokat, és kommenteket is fűzhetnek az oldalon lévő CAFF fájlokhoz. Ezeket egy külön adatbázisban fogjuk tárolni. Az adatbázisok összeköttetését a webszerverrel és az authentikációs modullal külön logikai komponensek fogják végezni.
 
-Az adminisztrátoroknak ugyanarra van szükségük, mint a felhasználóknak. A következő diagrammon látható a rendszer adatfolyam ábrája.
+Az adminisztrátoroknak ugyanarra van szükségük, mint a felhasználóknak.
+A webszerver az authentikációs komponens rendelkezni fog beépített logolással, így minden tevékenység visszakövethető.
+A következő diagrammon látható a rendszer adatfolyam ábrája.
 
 [[https://github.com/Pr1styu/SUDOku/blob/d64f05d1973e4cafd4533253549f6b142e9af9ae/wiki/dfd_szb.PNG]]
 
