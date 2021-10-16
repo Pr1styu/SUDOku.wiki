@@ -41,7 +41,7 @@ A logikai assetek meghatározásához végig kell gondolnunk az egyes use case-e
 
 Az adminisztrátoroknak ugyanarra van szükségük, mint a felhasználóknak. A következő diagrammon látható a rendszer adatfolyam ábrája.
 
-[[https://github.com/Pr1styu/SUDOku/blob/1db12a2dc2556e52c4ae24b87d4abaf504e89b57/wiki/dfd_szb.PNG]]
+[[https://github.com/Pr1styu/SUDOku/blob/d64f05d1973e4cafd4533253549f6b142e9af9ae/wiki/dfd_szb.PNG]]
 
 ## Támadó modell kidolgozása
 A támadó modell kidolgozásához számba kell vennünk az egyes assetek potenciális gyengeségeit és az azokra leselkedő veszélyeket. A veszélyforrások rendszerezéséhez segítséget nyújt a STRIDE keretrendszer. 
