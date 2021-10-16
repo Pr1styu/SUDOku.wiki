@@ -10,20 +10,21 @@ admin (spec. felhasználó): mások adatait módosítani tudja, törölni tud fe
 A felhasználók személyes adatait csak ők maguk és az adminisztrátorok nézhetik meg. Az adminisztrátorok számára biztosítani kell a megismerhetőséget, moderációs okok miatt.
 
 ## Integritás (integrity)
-felhasználók csak a saját személyes adataikat módosíthatják
+* A felhasználók csak a saját személyes adataikat módosíthatják.
 
 ## Elérhetőség (availability)
 
 
 
 ## Autentikáció (authentication)
-képeket fel- és letölteni csak bejelentkezés után lehet
+* Képeket fel- és letölteni csak bejelentkezés után lehet.
+
 
 ## Autorizáció (authorization)
-más felhasználó törlése vagy adatainak módosítása szerepkörhöz kötött
+* Más felhasználó törlése vagy adatainak módosítása admin szerepkörhöz kötött
 
 ## Auditálás (auditing)
-A felhasználók tevékenységét naplózni kell.
+* A felhasználók tevékenységét naplózni kell.
 
 # Threat assessment
 A veszélyek megállapításához a STRIDE keretrendszert használjuk. Először is azonosítsuk az asseteket.
