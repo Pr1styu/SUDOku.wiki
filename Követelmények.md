@@ -31,7 +31,7 @@ A felhasználók tevékenységét naplózni kell.
 ## Assetek megállapítása
 //fizikai, emberi, logikai
 
-[[https://github.com/Pr1styu/SUDOku/blob/86a30b1009384d0925cb1b1a5dc812521ab21160/wiki/dfd_szb.PNG]]
+[[https://github.com/Pr1styu/SUDOku/blob/1db12a2dc2556e52c4ae24b87d4abaf504e89b57/wiki/dfd_szb.PNG]]
 
 ## Támadó modell kidolgozása
 //ez a STRIDE; támadási szcenáriúk = abuse use casek; jó lenne minden kategóriához találni legalább egyet
