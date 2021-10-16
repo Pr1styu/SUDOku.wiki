@@ -31,9 +31,8 @@ A felhasználók tevékenységét naplózni kell.
 ## Assetek megállapítása
 //fizikai, emberi, logikai
 
+[[https://github.com/Pr1styu/SUDOku/blob/86a30b1009384d0925cb1b1a5dc812521ab21160/wiki/dfd_szb.PNG]]
 
-
-//adatfolyam diagramon: felhasználók (sima és admin külön), CAFF feldolgozó, authentikációs komponens, Web szerver, Felhasználói (admin felhasználók is)) adatkezelő, felhasználói adatok, CAFF adatkezelő (maguk a  képek és kommentek kezelése), CAFF adatok, hozzáférés-védelmi komponens, esetleg NTP
 ## Támadó modell kidolgozása
 //ez a STRIDE; támadási szcenáriúk = abuse use casek; jó lenne minden kategóriához találni legalább egyet
 
