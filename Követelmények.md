@@ -52,20 +52,27 @@ A támadó modell kidolgozásához számba kell vennünk az egyes assetek potenc
 
 * Egy felhasználó megpróbál egy másikat törölni, pedig nem adminisztrátor.
 * Egy felhasználó megpróbál egy másik felhasználó adataihoz hozzáférni, pedig nem adminisztrátor
+* Egy felhasználó megpróbál más nevében kommentelni.
 
 ### Hamisítás (tampering)
 
+* A támadó modosít egy adatbázisban lévő felhasználót, hogy adminisztrátor privilégiumú legyen.
 
 ### Tevékenységek letagadása (repudiation)
 
+* Egy adminisztátor letöröl valakit, és azt később letagadja.
 
 ### Információ szivárgás (information disclosure)
 
+* A támadó lehallgatja a kommunikációt a webszerver és egy felhasználó között, így annak személyiséget feltudja venni.
 
 ### Szolgáltatás-megtagadás (denial of service)
 
+* A támadó egy botnet használatával DoS támadást índít a rendszer ellen.
 
 ### Jogosultsági szint emelése(elevation of privilege)
+
+* Egy felhaszáló megpróbál egy másikat törölni egy adminisztrátor nevében.
 
 # Biztonsági funkcionalitások
 
