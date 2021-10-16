@@ -26,10 +26,13 @@ más felhasználó törlése vagy adatainak módosítása szerepkörhöz kötöt
 A felhasználók tevékenységét naplózni kell.
 
 # Threat assessment
-//STRIDE keretrendszer blabla szöveg helye
+A veszélyek megállapításához a STRIDE keretrendszert használjuk. Először is azonosítsuk az asseteket.
 
 ## Assetek megállapítása
-//fizikai, emberi, logikai
+A Threat, Risk, Vulnerability Analysis során 3 féle assetet különböztetünk meg:
+* Fizikai assetek (hardver, amin a komponensek futnak)
+* Emberi assetek (felhasználók és adminok)
+* Logikai assetek (CAFF és felhasználói adatbázis és ezek feldolgozói)
 
 [[https://github.com/Pr1styu/SUDOku/blob/1db12a2dc2556e52c4ae24b87d4abaf504e89b57/wiki/dfd_szb.PNG]]
 
