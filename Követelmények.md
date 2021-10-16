@@ -66,3 +66,13 @@ Egy felhasználó megpróbál egy másikat törölni, pedig nem adminisztrátor.
 ### Jogosultsági szint emelése(elevation of privilege)
 
 # Biztonsági funkcionalitások
+
+A biztonsági követelmények kielégítéséhez többféle biztonsági funkcionalitást kell megterveznünk, implementálnunk és tesztelnünk. A szükséges biztonsági funkcionalitások listáját a biztonsági követelmények és abuse case-ek elemzésével kaphatjuk meg.
+
+Először is, a tanulmányi rendszer használatához autentikációt kell megvalósítanunk. Általánosságban az autentikáció lehet jelszó alapú, hardver token alapú vagy biometrikus azonosításra épülő autentikáció. Mivel a tervezett rendszerrel böngészőn keresztül léphetnek interakcióba a felhasználók, érdemes jelszó alapú autentikációt választani.
+
+A felhasználókhoz kétféle szerepkört tudunk meghatározni: felhasználó és adminisztrátor. Az egyes tevékenységek csak bizonyos szerepkörbe tartozó felhasználók számára elérhetőek, ezért a tevékenységek elvégzése előtt ellenőriznünk kell, hogy az adott felhasználó jogosult-e, pl. az adott tárgyra osztályzatot beírni. Ehhez szerep alapú autorizációs mechanizmust kell implementálnunk.
+
+Az adminisztrátorok hozzáférhetnek személyes adatokhoz, felhasználói fiókokat törölhetnek, moderálhatnak. Az ő (és a többi felhasználó) elszámoltathatóságához fontos a tevékenységek naplózása.
+
+A felhasználók és adminok személyes adatait és az autentikációhoz szükséges jelszót védenünk kell szivárgás és illetéktelen hozzáférés ellen. Azért a személyes adatokat titkosítanunk kell tárolás és átvitel során, a jelszavakat pedig biztonságosan kell tárolnunk (hashelés és sózás). A felhasználói fiókok biztonságához jelszó policy-t dolgozhatunk ki (pl. hány és milyen típusú karakterből álljon a jelszó, milyen gyakran kelljen cserélni).
