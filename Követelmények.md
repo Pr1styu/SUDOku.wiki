@@ -80,7 +80,7 @@ A biztonsági követelmények kielégítéséhez többféle biztonsági funkcion
 
 Először is, a rendszer használatához autentikációt kell megvalósítanunk. A tervezett rendszerrel böngészőn keresztül léphetnek interakcióba a felhasználók és adminisztrátorok, érdemes jelszó alapú autentikációt választani. A webszerver és a authentikációs komponens, a felhasználók és az adminisztrátorok közötti adatcserét titkosítaní kell a személyes adatok védelme érdekében.
 
-A felhasználókhoz kétféle szerepkört tudunk meghatározni: felhasználó és adminisztrátor. Az egyes tevékenységek csak bizonyos szerepkörbe tartozó felhasználók számára elérhetőek, ezért a tevékenységek elvégzése előtt ellenőriznünk kell, hogy az adott felhasználó jogosult-e, pl. az adott tárgyra osztályzatot beírni. Ehhez szerep alapú autorizációs mechanizmust kell implementálnunk.
+A rendszer használói alapján kétféle szerepkört tudunk meghatározni: felhasználó és adminisztrátor. Az egyes tevékenységek csak bizonyos szerepkörbe tartozó felhasználók számára elérhetőek, ezért a tevékenységek elvégzése előtt ellenőriznünk kell, hogy az adott felhasználó jogosult-e, pl. az adott tárgyra osztályzatot beírni. Ehhez szerep alapú autorizációs mechanizmust kell implementálnunk.
 
 Az adminisztrátorok hozzáférhetnek személyes adatokhoz, felhasználói fiókokat törölhetnek, moderálhatnak. Az ő (és a többi felhasználó) elszámoltathatóságához fontos a tevékenységek naplózása.
 
