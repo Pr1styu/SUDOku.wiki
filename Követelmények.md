@@ -39,12 +39,12 @@ A use case-ek alapján megállapíthatjuk a megvalósításukhoz szükséges ass
 
 A logikai assetek meghatározásához végig kell gondolnunk az egyes use case-ek megvalósításához szükséges adatfolyamot. Távoli elérést a rendszerhez biztosítaní kell, ezért a rendszer felületét böngészőben fogjuk megjeleníteni a felhasználók számára. Mivel minden tevékenység bejelentkezéshez kötött, szükség lesz egy autentikációt megvalósító komponensre. Ennek a komponensnek szüksége van a felhasználók, ezt egy adatbázisban fogjuk tárolni. A felhasználóknak biztosítani kell, hogy megnézhessék, szükség esetén módosíthassák az adataikat. A felhasználók feltölthetnek, letölthetnek CAFF fájlokat, és kommenteket is fűzhetnek az oldalon lévő CAFF fájlokhoz. Ezeket egy külön adatbázisban fogjuk tárolni. Az adatbázisok összeköttetését a webszerverrel és az authentikációs modullal külön logikai komponensek fogják végezni.
 
-Az adminisztrátoroknak ugyanarra van szükségük, mint a felhasználóknak.
+Az adminisztrátoroknak ugyanarra van szükségük, mint a felhasználóknak. A következő diagrammon látható a rendszer adatfolyam ábrája.
 
 [[https://github.com/Pr1styu/SUDOku/blob/1db12a2dc2556e52c4ae24b87d4abaf504e89b57/wiki/dfd_szb.PNG]]
 
 ## Támadó modell kidolgozása
-//ez a STRIDE; támadási szcenáriúk = abuse use casek; jó lenne minden kategóriához találni legalább egyet
+A támadó modell kidolgozásához számba kell vennünk az egyes assetek potenciális gyengeségeit és az azokra leselkedő veszélyeket. A veszélyforrások rendszerezéséhez segítséget nyújt a STRIDE keretrendszer. 
 
 ### Megszemélyesítés (spoofing)
 
