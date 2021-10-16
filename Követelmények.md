@@ -78,7 +78,7 @@ A támadó modell kidolgozásához számba kell vennünk az egyes assetek potenc
 
 A biztonsági követelmények kielégítéséhez többféle biztonsági funkcionalitást kell megterveznünk, implementálnunk és tesztelnünk. A szükséges biztonsági funkcionalitások listáját a biztonsági követelmények és abuse case-ek elemzésével kaptuk meg.
 
-Először is, a rendszer használatához autentikációt kell megvalósítanunk. A tervezett rendszerrel böngészőn keresztül léphetnek interakcióba a felhasználók és adminisztrátorok, érdemes jelszó alapú autentikációt választani. A webszerver és a authentikációs komponens, a felhasználók és az adminisztrátorok közötti adatcserét titkosítaní kell a személyes adatok védelme érdekében.
+Először is, a rendszer használatához autentikációt kell megvalósítanunk. A tervezett rendszerrel böngészőn keresztül léphetnek interakcióba a felhasználók és adminisztrátorok, érdemes jelszó alapú autentikációt választani. A webszerver és a authentikációs komponens, a felhasználók és az adminisztrátorok közötti adatcserét titkosítaní kell a lehallgatás és megszemélyesítés miatt.
 
 A rendszer használói alapján kétféle szerepkört tudunk meghatározni: felhasználó és adminisztrátor. Az egyes tevékenységek csak bizonyos szerepkörbe tartozó felhasználók számára elérhetőek, ezért a tevékenységek elvégzése előtt ellenőriznünk kell, hogy az adott felhasználó jogosult-e, pl. az adott tárgyra osztályzatot beírni. Ehhez szerep alapú autorizációs mechanizmust kell implementálnunk.
 
