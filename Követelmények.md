@@ -1,30 +1,57 @@
 # Bevezetés
+A feladat egy online áruház készítése, amiben egyedi formátumú (CAFF) animált képeket lehet böngészni. Az alkalmazás egy webszerverből (backend, illetve frontend), valamint a fájlok feldolgozásáért felelős parserből áll. Az elvárt főbb funkcionalitások:
+* Felhasználóknak kell tudni regisztrálni és belépni
+* Felhasználóknak kell tudni CAFF fájlt feltölteni, letölteni, keresni
+* Felhasználóknak kell tudni CAFF fájlhoz megjegyzést hozzáfűzni
+* A rendszerben legyen adminisztrátor felhasználó, aki tud adatokat módosítani, törölni
+Az alkalmazás fejlesztésének fontos része a tervezés, mely során kiemelt jelentősége van a biztonsági szempontoknak.
+
+Először meghatározzuk a rendszerrel szemben támasztott követelményeket (funkcionális, illetve biztonsági). A funkcionális követelményeket UML use case diagrammal dokumentáljuk, a biztonsági követelmények meghatározásához pedig a Threat, Risk, Vulnerability Analysis módszert használjuk. 
+A követelmények ismeretében megtervezzük a rendszer architektúráját. A rendszer struktúráját komponens diagramon ábrázoljuk, a viselkedést pedig szekvencia diagramok segítségével szemléltetjük.
+
+Végül terveket készítünk a rendszer tesztelésére, mely magába foglalja a funkcionális, illetve biztonsági tesztelést. A komponenseket külön-külön, illetve a teljes rendszer megfelelő működését is teszteljük.
+
+
 # Funkcionális követelmények
-felhasználó: regisztrál, bejelentkezik, feltölt, letölt, keres, adatait módosítja, megjegyzést ír
-admin (spec. felhasználó): mások adatait módosítani tudja, törölni tud felhasználókat
+A rendszerrel szemben támasztott funkcionális követelményeket az alábbi UML use case diagram szemlélteti. A rendszernek kétféle felhasználója van: az általános felhasználó - aki a képeket böngészi, illetve az adminisztrátor. Megközelítésünkben az adminisztrátor minden művelet elvégzésére képes, amelyre az általános felhasználó, viszont ezen kívül egyéb jogokkal is rendelkezik.
+
+Az általános felhasználó (_Felhasználó_) tud regisztrálni, illetve be tud jelentkezni. Bejelentkezést követően CAFF fájlokat tud feltölteni és keresni. A megkeresett fájlokat le tudja tölteni, valamint megjegyzést tud írni hozzájuk. A saját maga által feltöltött fájlokat törölni is tudja.
+
+Az adminisztrátor (_Admin_) minden műveletet el tud végezni, amit az általános felhasználó. Ezen kívül képes más felhasználók törlésére, valamint azok adatainak módosítására is, beleértve a többi felhasználó által feltöltött CAFF fájlok törlését.
+
 
 # Biztonsági követelmények és célok
-//4 kategóriába sorolhatjuk őket, CIA és AAA… 
+A rendszerrel szemben támasztott biztonsági követelményeket hat nagy kategóriába sorolhatjuk: CIA és AAA. A követelményeket ezeknek a kategóriáknak megfelelően határozzuk meg és csoportosítjuk. A biztonsági követelmények alapján meghatározhatók a biztonsági célok.
 
 ## Bizalmasság (confidentiality)
 * A felhasználók személyes adatait csak ők maguk és az adminisztrátorok nézhetik meg. Az adminisztrátorok számára biztosítani kell a megismerhetőséget, moderációs okok miatt.
+* Az adminisztrátorok minden felhasználó személyes adatait megismerhetik, mivel arra moderációs okok miatt szükség van.
+
 
 ## Integritás (integrity)
 * A felhasználók csak a saját személyes adataikat módosíthatják.
+* Csak az adminisztrátorok jogosultak másik felhasználó adatainak módosítására.
+
 
 ## Elérhetőség (availability)
 
 
-
 ## Autentikáció (authentication)
-* Képeket fel- és letölteni csak bejelentkezés után lehet.
+* A webalkalmazás használatához regisztráció szükséges.
+* Fájlokat feltölteni, letölteni, keresni, törölni, illetve megjegyzést írni hozzájuk csak bejelentkezés után lehet.
 
 
 ## Autorizáció (authorization)
-* Más felhasználó törlése vagy adatainak módosítása admin szerepkörhöz kötött
+* Más felhasználó törlése vagy adatainak módosítása adminisztrátori szerepkörhöz kötött.
 
 ## Auditálás (auditing)
 * A felhasználók tevékenységét naplózni kell.
+
+## Biztonsági célok
+* Biztonságos adattárolás
+* Szerepkör-alapú hozzáférés védelem
+* Felhasználói tevékenységek naplózása
+
 
 # Threat assessment
 A veszélyek megállapításához a STRIDE keretrendszert használjuk. Először is azonosítsuk az asseteket.
