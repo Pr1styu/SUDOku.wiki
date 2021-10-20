@@ -206,7 +206,7 @@ A következő fejezetekben az általunk fejleszteni kívánt komponensek tesztel
 
 # Tesztelési terv
 
-## Natív komponens
+## Natív komponens (C++)
 A natív komponens statikus teszteléséhez a következő eszközöket használjuk:
 * CLion default static analysis
 * Sonarqube
@@ -214,8 +214,8 @@ A natív komponens statikus teszteléséhez a következő eszközöket használj
 A dinamikus teszteléshez pedig:
 * Valgrind (memóriaszivárgás ellen)
 
-## Backend komponens
+## Backend komponensek (Java Spring)
 * Az egyes szerveroldali komponensek működésének helyességét egységtesztekkel szeretnénk belátni, valamint amennyiben szükség van rá (például több module, szolgáltatás esetén) integrációs teszteket is alkalmazunk. 
 
-## Frontend komponens
+## Frontend komponens (React)
 Ebben a komponensben nem használunk automatizált teszteket. A követelmények alapján létrehozunk egy ellenőrző listát (ami példa folyamatokat ír le különböző feltételekkel), amit manuálisan végigfutva (miközben a lépéseket végrehajtjuk) teszteljük az elvárt működést.
