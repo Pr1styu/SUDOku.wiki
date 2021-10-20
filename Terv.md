@@ -118,9 +118,35 @@ A jelszó policy a következő:
 
 # Architektúra tervek
 
-## A rendszer struktúrája
+Az alábbi komponens diagramon szemléltetjük a rendszer alkotóelemeit, architektúráját és az egyes részek kapcsolatát egymással.
 
 [[https://github.com/Pr1styu/SUDOku/blob/main/wiki/szb_component_d.png]]
+
+## A rendszer struktúrája
+A rendszer főszereplője a `Webserver` komponens, ide érkezik be minden felhasználói interakció a biztosított interfészeken keresztül. Mielőtt bármelyik kérés végrehajtásra kerülhetne, mindennek át kell mennie a jogosultságkezelő `Auth` komponensen, ami ellenőrzi egyrészt a jelszavakat is, valamint a felhasználók szerepkörei szerint engedélyez vagy blokkol kéréseket.
+
+A rendszerhez tartozik két külön adatbázis: a `User db` szolgál a felhasználó adatok tárolására, a `CAFF db` pedig a szerveren található CAFF állományok tárhelye. Ezeknek a kezelésére szolgál a `Webserver`ben található `User data handler` és `CAFF data handler` komponens, melyek minden műveletet naplóznak a `Log`ba, hogy az esetleges gyanús történéseket később vissza lehessen fejteni.
+
+A CAFF fájlok feldolgozására a natív `CAFF processor` komponensünk szolgál, amivel a `Webserver` fog kommunikálni közvetlenül.
+
+### Interfészek
+A fenti ábrán megfigyelhető, hogy számos interfészt definiáltunk a rendszerhez, ezek a következők:
+  - **Create user account:** lehetőségünk van új felhasználót létrehozni.
+  - **Login:** ezen keresztül lehet belépni a rendszerbe, a megfelelő azonosítási lépéseket követően.
+  - **Upload CAFF file:** a felhasználók a saját accountjukhoz rendelve feltölthetnek CAFF fájlokat az adatbázisba.
+  - **Download CAFF file:** a felhasználók letölthetik a saját CAFF fájljaikat, tehát ez a funkció magában foglal egy fontos ellenőrzési műveletet is.
+  - **Search CAFF file:** a feltöltött fájlok közt lehet keresni.
+  - **Delete CAFF file:** a felhasználó kitörölheti a saját CAFF fájljait.
+  - **Make new comment:** a fájlokhoz lehet kommenteket csatolni.
+  - **Edit user data:** a felhasználók módosíthatják a saját adataikat.
+  - **Delete user data:** a felhasználók törölhetik a saját adataikat/fiókjukat.
+
+Természetesen az admin szerepkörben lévő felhasználók nemcsak saját, hanem mindenki fájljaihoz hozzáférhetnek.
+
+## Biztonságkritikus komponensek
+Azon komponenesekhez, amik biztonságkritikus műveletet hajtanak végre vagy személyes adatot kezelnek UMLsec annotációkat vettünk fel és részleteztük, hogy hogyan tervezünk ezekről a kérdésekről gondoskodni.
+
+Az adathozzáféréseket minden esetben authentikáció fogja megelőzni, melynek során a felhasználók egy access tokent kapnak, és a token tartalmazza a felhasználó szerepkörét is. Ilyen módon mindenki csak azokhoz a fájlokhoz férhet hozzá, melyek a szerepkör szerint hozzájuk tartoznak.
 
 ## A rendszer viselkedése
 A rendszer viselkedésének bemutatásához szekvenciadiagramokat használunk. Nagyjából minden use-casehez egy diagram készült, ami megmutatja a rendszer komponenseinek  interakcióját normális és kivételes esetekben is.
