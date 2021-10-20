@@ -23,7 +23,7 @@ _Felhasználó regisztráció szekvenciadiagramja:_
 Hasonló a folyamat a regisztrációhoz, csak most nem létező felhasználói adatok esetén küldünk vissza a felhasználónak sikertelen bejelentkezés üzenetet. Ha létezik a felhasználó akkor a következő lépés a jelszó ellenőrzése. Helytelen jelszó esetén sikertelen a bejelentkezés, helyes jelszó esetén pedig sikeres. Ekkor a webszerver a felhasználónak ad egy access tokent, amivel később azonosítani tudja magát.
 
 _Felhasználó bejelentkezés szekvenciadiagramja:_
-![02_User_Login](https://user-images.githubusercontent.com/32219422/137576804-191d74a2-3f4d-4b5a-b53d-68838d8d9dd1.PNG)
+![02_User_Login](https://user-images.githubusercontent.com/32219422/138139704-dc9f39d6-110f-4bf0-a43c-0cae1eb9be11.PNG)
 
 
 ## 3. CAFF Fájl feltöltés
@@ -39,7 +39,7 @@ _CAFF Fájl feltöltés szekvenciadiagramja:_
 Hasonló a működés a letöltéshez. Itt is csak bejelentkezett felhasználó tud letölteni. A letöltéshez szükség van a fájl azonosítójának megadására is. Sikeres letöltés esetén a kliensnek az üzeneten kívül magát a fájlt is visszajuttatjuk.
 
 _CAFF Fájl letöltés szekvenciadiagramja:_
-![04_Download](https://user-images.githubusercontent.com/32219422/137576810-6706cc57-9fd1-4d8c-a637-f278340f0e18.PNG)
+![04_Download](https://user-images.githubusercontent.com/32219422/138139850-26fcbe05-2449-45f2-829f-cde1bb3fc70b.PNG)
 
 
 ## 5. CAFF Fájl keresés
