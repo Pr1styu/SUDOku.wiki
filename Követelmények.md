@@ -19,8 +19,7 @@ Az általános felhasználó (_Felhasználó_) tud regisztrálni, illetve be tud
 
 Az adminisztrátor (_Admin_) minden műveletet el tud végezni, amit az általános felhasználó. Ezen kívül képes más felhasználók törlésére, valamint azok adatainak módosítására is, beleértve a többi felhasználó által feltöltött CAFF fájlok törlését.
 
-![](https://github.com/Pr1styu/SUDOku/blob/main/wiki/szgbizt_usecase.PNG)
-
+![Usecase_Diagram](https://user-images.githubusercontent.com/32219422/138142484-0eafb374-93c0-49b0-a3c2-bc8abc928b49.png)
 
 # Biztonsági követelmények és célok
 A rendszerrel szemben támasztott biztonsági követelményeket hat nagy kategóriába sorolhatjuk: CIA és AAA. A követelményeket ezeknek a kategóriáknak megfelelően határozzuk meg és csoportosítjuk. A biztonsági követelmények alapján meghatározhatók a biztonsági célok.
