@@ -64,9 +64,9 @@ A Threat, Risk, Vulnerability Analysis során 3 féle assetet különböztetünk
 * Emberi assetek
 * Logikai assetek
 
-A use case-ek alapján megállapíthatjuk a megvalósításukhoz szükséges asseteket. A rendszer  üzemeltetéséhez szükségünk lesz fizikai assetekre. Egyrészt kelleni fognak szerverek, fizikai gépek, amin a szoftverek futtathatjuk (a szerverek pontos száma méretezési kérdés, aminél a felhasználók számát figyelembe kell vennünk). A távoli elérést biztosítandó, hálózati eszközökre is szükségünk lesz. A use case alapján kétféle emberi assetet tudunk meghatározni: a felhasználó és az adminisztrátor.
+A use case-ek alapján megállapíthatjuk a megvalósításukhoz szükséges asseteket. A rendszer  üzemeltetéséhez szükségünk lesz fizikai assetekre. Egyrészt kelleni fognak szerverek, fizikai gépek, amin a szoftverek futtathatjuk. A távoli elérést biztosítandó, hálózati eszközökre is szükségünk lesz. A use case alapján kétféle emberi assetet tudunk meghatározni: a felhasználó és az adminisztrátor.
 
-A logikai assetek meghatározásához végig kell gondolnunk az egyes use case-ek megvalósításához szükséges adatfolyamot. Távoli elérést a rendszerhez biztosítaní kell, ezért a rendszer felületét böngészőben fogjuk megjeleníteni a felhasználók számára. Mivel minden tevékenység bejelentkezéshez kötött, szükség lesz egy autentikációt megvalósító komponensre. Ennek a komponensnek szüksége van a felhasználók, ezt egy adatbázisban fogjuk tárolni. A felhasználóknak biztosítani kell, hogy megnézhessék, szükség esetén módosíthassák az adataikat. A felhasználók feltölthetnek, letölthetnek CAFF fájlokat, és kommenteket is fűzhetnek az oldalon lévő CAFF fájlokhoz. Ezeket egy külön adatbázisban fogjuk tárolni. Az adatbázisok összeköttetését a webszerverrel és az authentikációs modullal külön logikai komponensek fogják végezni.
+Távoli elérést a rendszerhez biztosítaní kell, ezért a rendszer felületét böngészőben fogjuk megjeleníteni a felhasználók számára. Mivel minden tevékenység bejelentkezéshez kötött, szükség lesz egy autentikációt megvalósító komponensre a bejelentkezéshez és a regisztrációhoz. Ennek a komponensnek szüksége van a felhasználók adataira, ezt egy adatbázisban fogjuk tárolni. A felhasználóknak biztosítani kell, hogy megnézhessék, szükség esetén módosíthassák az adataikat. A felhasználók feltölthetnek, letölthetnek CAFF fájlokat, és kommenteket is fűzhetnek az oldalon lévő CAFF fájlokhoz. Ezeket egy külön adatbázisban fogjuk tárolni. Az adatbázisok összeköttetését a webszerverrel és az authentikációs modullal külön logikai komponensek fogják végezni.
 
 Az adaminisztrátor use-case elemezésekor arra jutottunk, hogy az adminisztrátoroknak ugyanarra az assetekre van szükségük, mint a felhasználóknak.
 A webszerver az authentikációs komponens rendelkezni fog beépített logolással, így minden tevékenység visszakövethető.
@@ -75,7 +75,7 @@ A következő diagrammon látható a rendszer adatfolyam ábrája.
 [[https://github.com/Pr1styu/SUDOku/blob/d64f05d1973e4cafd4533253549f6b142e9af9ae/wiki/dfd_szb.PNG]]
 
 ## Támadó modell kidolgozása
-A támadó modell kidolgozásához számba kell vennünk az egyes assetek potenciális gyengeségeit és az azokra leselkedő veszélyeket. A veszélyforrások rendszerezéséhez segítséget nyújt a STRIDE keretrendszer. 
+A támadó modell kidolgozásához számba kell vennünk az egyes assetek potenciális gyengeségeit és az azokra leselkedő veszélyeket. A veszélyforrások rendszerezéséhez a STRIDE keretrendszert használjuk. 
 
 ### Megszemélyesítés (spoofing)
 
@@ -105,12 +105,15 @@ A támadó modell kidolgozásához számba kell vennünk az egyes assetek potenc
 
 # Biztonsági funkcionalitások
 
-A biztonsági követelmények kielégítéséhez többféle biztonsági funkcionalitást kell megterveznünk, implementálnunk és tesztelnünk. A szükséges biztonsági funkcionalitások listáját a biztonsági követelmények és abuse case-ek elemzésével kapjuk meg.
+Először is, a rendszer használatához autentikációt kell megvalósítanunk. A tervezett rendszerrel böngészőn keresztül léphetnek interakcióba a felhasználók és adminisztrátorok, itt jelszó alapú autentikációt fogunk használni.
 
-Először is, a rendszer használatához autentikációt kell megvalósítanunk. A tervezett rendszerrel böngészőn keresztül léphetnek interakcióba a felhasználók és adminisztrátorok, érdemes jelszó alapú autentikációt választani.
+A rendszer használói alapján kétféle szerepkört tudunk meghatározni: felhasználó és adminisztrátor. Az egyes tevékenységek csak bizonyos szerepkörbe tartozó felhasználók számára elérhetőek, ezért a tevékenységek elvégzése előtt ellenőriznünk kell, hogy az adott felhasználó jogosult-e, pl. az adott felhasználót törölni. Ehhez szerep alapú autorizációs mechanizmust fogunk implementálnunk.
 
-A rendszer használói alapján kétféle szerepkört tudunk meghatározni: felhasználó és adminisztrátor. Az egyes tevékenységek csak bizonyos szerepkörbe tartozó felhasználók számára elérhetőek, ezért a tevékenységek elvégzése előtt ellenőriznünk kell, hogy az adott felhasználó jogosult-e, pl. az adott felhasználót törölni. Ehhez szerep alapú autorizációs mechanizmust kell implementálnunk.
+Az adminisztrátorok hozzáférhetnek személyes adatokhoz, felhasználói fiókokat törölhetnek, moderálhatnak. Az ő (és a többi felhasználó) elszámoltathatóságához a tevékenységekek naplózásni fogjuk.
 
-Az adminisztrátorok hozzáférhetnek személyes adatokhoz, felhasználói fiókokat törölhetnek, moderálhatnak. Az ő (és a többi felhasználó) elszámoltathatóságához fontos a tevékenységek naplózása.
+A felhasználók és adminok személyes adatait és az autentikációhoz szükséges jelszót védenünk kell szivárgás és illetéktelen hozzáférés ellen. Azért a személyes adatokat titkosítani fogjuk a tárolás és az átvitel során, a jelszavakat pedig biztonságosan fogjuk tárolni (hashelés és sózás). A felhasználói fiókok biztonságához jelszó policy-t dolgoztunk ki.
+A jelszó policy a következő:
+* A jelszónak legalább 8 karakter hosszúnak kell lennie
+* A jelszónak tartalmaznia kell legalább egy számot, egy szimbólumot és egy nagy betűt
+* A jelszó nem lehet könnyen kitalálható (pl.: password01 vagy 123456)
 
-A felhasználók és adminok személyes adatait és az autentikációhoz szükséges jelszót védenünk kell szivárgás és illetéktelen hozzáférés ellen. Azért a személyes adatokat titkosítanunk kell tárolás és átvitel során, a jelszavakat pedig biztonságosan kell tárolnunk (hashelés és sózás). A felhasználói fiókok biztonságához jelszó policy-t dolgozhatunk ki (pl. hány és milyen típusú karakterből álljon a jelszó, milyen gyakran kelljen cserélni).
