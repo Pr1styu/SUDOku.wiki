@@ -9,5 +9,7 @@ A dinamikus teszteléshet pedig:
 * Valgrind (memóriaszivárgás ellen)
 
 ## Backend komponens
+`TODO`
 
 ## Frontend komponens
+Ebben a komponensben nem használunk automatizált teszteket. A követelmények alapján létrehozunk egy ellenőrző listát (ami példa folyamatokat ír le különböző feltételekkel), amit manuálisan végigfutva (miközben a lépéseket végrehajtjuk) teszteljük az elvárt működést.
