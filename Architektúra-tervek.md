@@ -36,7 +36,7 @@ _CAFF Fájl feltöltés szekvenciadiagramja:_
 
 ## 4. CAFF Fájl letöltés
 
-Leírás: `TODO`
+Hasonló a működés a letöltéshez. Itt is csak bejelentkezett felhasználó tud letölteni. A letöltéshez szükség van a fájl azonosítójának megadására is. Sikeres letöltés esetén a kliensnek az üzeneten kívül magát a fájlt is visszajuttatjuk.
 
 _CAFF Fájl letöltés szekvenciadiagramja:_
 ![04_Download](https://user-images.githubusercontent.com/32219422/137576810-6706cc57-9fd1-4d8c-a637-f278340f0e18.PNG)
