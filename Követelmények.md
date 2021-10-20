@@ -29,19 +29,17 @@ A rendszerrel szemben támasztott biztonsági követelményeket hat nagy kategó
 * A felhasználók személyes adatait csak ők maguk és az adminisztrátorok nézhetik meg. Az adminisztrátorok számára biztosítani kell a megismerhetőséget, moderációs okok miatt.
 * Az adminisztrátorok minden felhasználó személyes adatait megismerhetik, mivel arra moderációs okok miatt szükség van.
 
-
 ## Integritás (integrity)
 * A felhasználók csak a saját személyes adataikat módosíthatják.
 * Csak az adminisztrátorok jogosultak másik felhasználó adatainak módosítására.
-
+* A felhasználóknak csak meghatározott CAFF formátumú fájlok feltöltésére van lehetőség, a rendszer kizárólag ezeket fogadja el.
 
 ## Elérhetőség (availability)
-
+* A rendszert a felhasználók tetszőleges időben használhatják.
 
 ## Autentikáció (authentication)
 * A webalkalmazás használatához regisztráció szükséges.
 * Fájlokat feltölteni, letölteni, keresni, törölni, illetve megjegyzést írni hozzájuk csak bejelentkezés után lehet.
-
 
 ## Autorizáció (authorization)
 * Más felhasználó törlése vagy adatainak módosítása adminisztrátori szerepkörhöz kötött.
