@@ -21,13 +21,14 @@ _Felhasználó regisztráció szekvenciadiagramja:_
 ## 2. Felhasználó bejelentkezés
 
 Hasonló a folyamat a regisztrációhoz, csak most nem létező felhasználói adatok esetén küldünk vissza a felhasználónak sikertelen bejelentkezés üzenetet. Ha létezik a felhasználó akkor a következő lépés a jelszó ellenőrzése. Helytelen jelszó esetén sikertelen a bejelentkezés, helyes jelszó esetén pedig sikeres. Ekkor a webszerver a felhasználónak ad egy access tokent, amivel később azonosítani tudja magát.
+
 _Felhasználó bejelentkezés szekvenciadiagramja:_
 ![02_User_Login](https://user-images.githubusercontent.com/32219422/137576804-191d74a2-3f4d-4b5a-b53d-68838d8d9dd1.PNG)
 
 
 ## 3. CAFF Fájl feltöltés
 
-Leírás: `TODO`
+A webszerver felé indít a kliens egy fájl feltöltés kérést, ahol a fájl mellett egy access tokent is küldünk. A token alapján ellenőrízzük, hogy a felhasználó be van-e jelentkezve (ha például üres a token vagy helytelen, akkor tudjuk, hogy nincs). Ha a felhasználó be van jelentkezve, akkor a webszerver megkezdi az új fájl hozzáadása folyamatot, a CAFF adatkezelő komponenshez fordul ennek elvégzéséhez. A fájl feltöltése után jelezzük a kliensnek a sikeres fájl feltöltést.
 
 _CAFF Fájl feltöltés szekvenciadiagramja:_
 ![03_Upload](https://user-images.githubusercontent.com/32219422/137576807-a8ab9aa2-6c26-42a4-9e8e-527be3ea5ae7.PNG)
