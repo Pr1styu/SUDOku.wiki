@@ -176,7 +176,7 @@ _CAFF Fájl keresés szekvenciadiagramja:_
 CAFF fájl törlést kizárólag regisztrált, bejelentkezett felhasználó tud kezdeményezni, és a felhasználói adatkezelő a felhasználó szerepkörétől függően engedélyezi a saját, valamint nem saját fájl törlését. Kizárólag adminisztrátor tud törölni nem saját maga által feltöltött fájlt, ezt jelenítettük meg az alsó alt blokkon.
 
 _CAFF Fájl törlés szekvenciadiagramja:_
-![06_Delete](https://github.com/Pr1styu/SUDOku/blob/a501291ab8a6d8126a21cbb005c5e5785e61a4fd/wiki/Delete%20Caff%20File.png)
+![06_Delete](https://github.com/Pr1styu/SUDOku/blob/5fc4a02e4d2d0226af8790fb55ecba37f3df71fa/wiki/Delete%20Caff%20File.png)
 
 
 ### 7. Kommentelés
