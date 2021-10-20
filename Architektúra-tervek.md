@@ -20,8 +20,7 @@ _Felhasználó regisztráció szekvenciadiagramja:_
 
 ## 2. Felhasználó bejelentkezés
 
-Leírás: `TODO`
-
+Hasonló a folyamat a regisztrációhoz, csak most nem létező felhasználói adatok esetén küldünk vissza a felhasználónak sikertelen bejelentkezés üzenetet. Ha létezik a felhasználó akkor a következő lépés a jelszó ellenőrzése. Helytelen jelszó esetén sikertelen a bejelentkezés, helyes jelszó esetén pedig sikeres. Ekkor a webszerver a felhasználónak ad egy access tokent, amivel később azonosítani tudja magát.
 _Felhasználó bejelentkezés szekvenciadiagramja:_
 ![02_User_Login](https://user-images.githubusercontent.com/32219422/137576804-191d74a2-3f4d-4b5a-b53d-68838d8d9dd1.PNG)
 
