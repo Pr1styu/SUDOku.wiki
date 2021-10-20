@@ -1,13 +1,13 @@
-//komponens diagram és szekvencia diagram
 
 # A rendszer struktúrája
-//BDD/IBD, felhasználói interfészeket össze kell gyűjteni (mit tud csinálni)
+`TODO` BDD/IBD, felhasználói interfészeket össze kell gyűjteni (mit tud csinálni)
 
 # A rendszer viselkedése
 A rendszer viselkedésének bemutatásához szekvenciadiagramokat használunk. Nagyjából minden use-casehez egy diagram készült, ami megmutatja a rendszer komponenseinek  interakcióját normális és kivételes esetekben is.
 
 **Megjegyzések:**
 * _Ha naplózás készül egy adott komponensben, akkor azt UML megjegyzésként jelezzük_
+* _A webszerver egy nagy komponens, aminél nem garantálunk teljeskörű naplózást, így ennél nem jelezzük a naplózást_
 * _A felhasználói adatkezelő minden esetben a felhasználói adatbázissal lép kapcsolatba, a CAFF adatkezelő pedig a CAFF adatbázissal, az egyszerűsítés kedvéért ez nem látszik a szekvenciadiagramokon_
 
 ## 1. Felhasználó regisztráció
