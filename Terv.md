@@ -208,7 +208,7 @@ A következő fejezetekben az általunk fejleszteni kívánt komponensek tesztel
 
 ## Natív komponens (C++)
 A natív komponens statikus teszteléséhez a következő eszközöket használjuk:
-* CLion default static analysis
+* CLion static analysis tool
 * Sonarqube
 
 A dinamikus teszteléshez pedig:
