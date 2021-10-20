@@ -121,7 +121,6 @@ A jelszó policy a következő:
 [[https://github.com/Pr1styu/SUDOku/blob/main/wiki/szb_component_d.png]]
 
 ## A rendszer struktúrája
-`TODO` BDD/IBD, felhasználói interfészeket össze kell gyűjteni (mit tud csinálni)
 
 ## A rendszer viselkedése
 A rendszer viselkedésének bemutatásához szekvenciadiagramokat használunk. Nagyjából minden use-casehez egy diagram készült, ami megmutatja a rendszer komponenseinek  interakcióját normális és kivételes esetekben is.
@@ -172,7 +171,6 @@ _CAFF Fájl keresés szekvenciadiagramja:_
 
 
 ### 6. CAFF Fájl törlés
-`TODO`: CAFF Fájl törlés ide még lehetne egy plusz alt, hogy sima user nem saját fájl saját fájl, admin is ugyanígy, nem?
 CAFF fájl törlést kizárólag regisztrált, bejelentkezett felhasználó tud kezdeményezni, és a felhasználói adatkezelő a felhasználó szerepkörétől függően engedélyezi a saját, valamint nem saját fájl törlését. Kizárólag adminisztrátor tud törölni nem saját maga által feltöltött fájlt, ezt jelenítettük meg az alsó alt blokkon.
 
 _CAFF Fájl törlés szekvenciadiagramja:_
