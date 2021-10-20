@@ -168,7 +168,7 @@ _CAFF Fájl letöltés szekvenciadiagramja:_
 A CAFF fájl keresés a keresési kritériumok alapján történő szűrésen felül a megjelenítést is magában foglalja. A CAFF adatkezelőtől lekérjük a szűrési feltételeknek megfelelő fájlokat (ami itt a CAFF adatábázishoz fordul a háttérben), ezután a megjelenítéshez szükséges animációs fájlokat generáljuk a lekérdezett CAFF fájlokból. Ez a művelet a CAFF feldolgozó segítségével történik, ami az előnézet generálását hajtja végre (natív komponens). Az előnézet már a böngésző számára is megjeleníthető tartalmat, .gif kiterjesztésű fájlt jelent. Ilyen .gif fájlok listáját juttatjuk vissza a keresés végén a kliensoldalra, valamint jelenítjük meg a felhasználó számára.
 
 _CAFF Fájl keresés szekvenciadiagramja:_
-![05_Search](https://github.com/Pr1styu/SUDOku/blob/main/wiki/caff%20file%20download.png)
+![05_Search](https://github.com/Pr1styu/SUDOku/blob/main/wiki/Search%20Caff%20file.png)
 
 
 ### 6. CAFF Fájl törlés
