@@ -144,7 +144,7 @@ _Felhasználó regisztráció szekvenciadiagramja:_
 Hasonló a folyamat a regisztrációhoz, csak most nem létező felhasználói adatok esetén küldünk vissza a felhasználónak sikertelen bejelentkezés üzenetet. Ha létezik a felhasználó akkor a következő lépés a jelszó ellenőrzése. Helytelen jelszó esetén sikertelen a bejelentkezés, helyes jelszó esetén pedig sikeres. Ekkor a webszerver a felhasználónak ad egy access tokent, amivel később azonosítani tudja magát.
 
 _Felhasználó bejelentkezés szekvenciadiagramja:_
-![02_User_Login](https://github.com/Pr1styu/SUDOku/blob/a501291ab8a6d8126a21cbb005c5e5785e61a4fd/wiki/User%20login(1).png)
+![02_User_Login](https://github.com/Pr1styu/SUDOku/blob/main/wiki/User%20login(1).png)
 
 
 ### 3. CAFF Fájl feltöltés
@@ -160,7 +160,7 @@ _CAFF Fájl feltöltés szekvenciadiagramja:_
 Hasonló a működés a letöltéshez. Itt is csak bejelentkezett felhasználó tud letölteni. A letöltéshez szükség van a fájl azonosítójának megadására is. Sikeres letöltés esetén a kliensnek az üzeneten kívül magát a fájlt is visszajuttatjuk.
 
 _CAFF Fájl letöltés szekvenciadiagramja:_
-![04_Download](https://github.com/Pr1styu/SUDOku/blob/a501291ab8a6d8126a21cbb005c5e5785e61a4fd/wiki/Download%20Caff%20File.png)
+![04_Download](https://github.com/Pr1styu/SUDOku/blob/main/wiki/Download%20Caff%20File.png)
 
 
 ### 5. CAFF Fájl keresés
@@ -168,7 +168,7 @@ _CAFF Fájl letöltés szekvenciadiagramja:_
 A CAFF fájl keresés a keresési kritériumok alapján történő szűrésen felül a megjelenítést is magában foglalja. A CAFF adatkezelőtől lekérjük a szűrési feltételeknek megfelelő fájlokat (ami itt a CAFF adatábázishoz fordul a háttérben), ezután a megjelenítéshez szükséges animációs fájlokat generáljuk a lekérdezett CAFF fájlokból. Ez a művelet a CAFF feldolgozó segítségével történik, ami az előnézet generálását hajtja végre (natív komponens). Az előnézet már a böngésző számára is megjeleníthető tartalmat, .gif kiterjesztésű fájlt jelent. Ilyen .gif fájlok listáját juttatjuk vissza a keresés végén a kliensoldalra, valamint jelenítjük meg a felhasználó számára.
 
 _CAFF Fájl keresés szekvenciadiagramja:_
-![05_Search](https://github.com/Pr1styu/SUDOku/blob/a501291ab8a6d8126a21cbb005c5e5785e61a4fd/wiki/Search%20Caff%20file.png)
+![05_Search](https://github.com/Pr1styu/SUDOku/blob/main/wiki/Search%20Caff%20file.png)
 
 
 ### 6. CAFF Fájl törlés
@@ -176,7 +176,7 @@ _CAFF Fájl keresés szekvenciadiagramja:_
 CAFF fájl törlést kizárólag regisztrált, bejelentkezett felhasználó tud kezdeményezni, és a felhasználói adatkezelő a felhasználó szerepkörétől függően engedélyezi a saját, valamint nem saját fájl törlését. Kizárólag adminisztrátor tud törölni nem saját maga által feltöltött fájlt, ezt jelenítettük meg az alsó alt blokkon.
 
 _CAFF Fájl törlés szekvenciadiagramja:_
-![06_Delete](https://github.com/Pr1styu/SUDOku/blob/5fc4a02e4d2d0226af8790fb55ecba37f3df71fa/wiki/Delete%20Caff%20File.png)
+![06_Delete](https://github.com/Pr1styu/SUDOku/blob/main/wiki/Delete%20Caff%20File.png)
 
 
 ### 7. Kommentelés
