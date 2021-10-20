@@ -165,15 +165,15 @@ _CAFF Fájl letöltés szekvenciadiagramja:_
 
 ### 5. CAFF Fájl keresés
 
-A CAFF fájl keresés a keresési kritériumok alapján történő szűrésen felül a megjelenítést is magában foglalja. A CAFF adatkezelőtől lekérjük a szűrési feltételeknek megfelelő fájlokat (ami itt a CAFF adatábázishoz fordul a háttérben), ezután a megjelenítéshez szükséges animációs fájlokat generáljuk a lekérdezett CAFF fájlokból. Ez a művelet a CAFF feldolgozó segítségével történik, ami az előnézet generálását hajtja végre. Az előnézet már a böngésző számára is megjeleníthető tartalmat, .gif kiterjesztésű fájlt jelent. Ilyen .gif fájlok listáját juttatjuk vissza a keresés végén a klienshez.
+A CAFF fájl keresés a keresési kritériumok alapján történő szűrésen felül a megjelenítést is magában foglalja. A CAFF adatkezelőtől lekérjük a szűrési feltételeknek megfelelő fájlokat (ami itt a CAFF adatábázishoz fordul a háttérben), ezután a megjelenítéshez szükséges animációs fájlokat generáljuk a lekérdezett CAFF fájlokból. Ez a művelet a CAFF feldolgozó segítségével történik, ami az előnézet generálását hajtja végre (natív komponens). Az előnézet már a böngésző számára is megjeleníthető tartalmat, .gif kiterjesztésű fájlt jelent. Ilyen .gif fájlok listáját juttatjuk vissza a keresés végén a kliensoldalra, valamint jelenítjük meg a felhasználó számára.
 
 _CAFF Fájl keresés szekvenciadiagramja:_
 ![05_Search](https://user-images.githubusercontent.com/32219422/137576812-52c52dee-761a-44ae-a184-2022b57716ec.PNG)
 
 
 ### 6. CAFF Fájl törlés
-
-Leírás: `TODO`
+`TODO`: CAFF Fájl törlés ide még lehetne egy plusz alt, hogy sima user nem saját fájl saját fájl, admin is ugyanígy, nem?
+CAFF fájl törlést kizárólag regisztrált, bejelentkezett felhasználó tud kezdeményezni, és a felhasználói adatkezelő a felhasználó szerepkörétől függően engedélyezi a saját, valamint nem saját fájl törlését. Kizárólag adminisztrátor tud törölni nem saját maga által feltöltött fájlt, ezt jelenítettük meg az alsó alt blokkon.
 
 _CAFF Fájl törlés szekvenciadiagramja:_
 ![06_Delete](https://user-images.githubusercontent.com/32219422/137576814-fb9a4c77-56bd-4513-a101-f6e54e4f74cd.PNG)
@@ -181,7 +181,7 @@ _CAFF Fájl törlés szekvenciadiagramja:_
 
 ### 7. Kommentelés
 
-Leírás: `TODO`
+Adott CAFF fájlhoz történő kommentelés bejelentkezett felhasználók számára elérhető funkció. Az új komment hozzáadás kérést a webszerveren végrehajtva az autentikációs komponens validálja a kéréssel küldött access tokent, majd a CAFF adatkezelő hozzáadja az adott fájl azonosító és felhasználói adatok alapján a kommentet az adatbázishoz. Különböző ellenőrzések, validációk nem szerepelnek a szekvencia diagramon, természetesen a megvalósítás során számos ellenőrzést kell végrehajtani ezen felhasználási eset egyes lépéseinél.
 
 _Kommentelés szekvenciadiagramja:_
 ![07_Comment](https://user-images.githubusercontent.com/32219422/137576828-df2c7447-3828-4035-b549-746740919a1d.PNG)
@@ -189,7 +189,7 @@ _Kommentelés szekvenciadiagramja:_
 
 ### 8. Felhasználói adatok módosítása
 
-Leírás: `TODO`
+A bejelentkezett felhasználó tudja módosítani a regisztráció során megadott adatait. A regisztrált felhasználók kizárólag a saját maguk felhasználói fiókjához tartozó adatokat tudják módosítani, míg az adminisztrátorok (adminisztrátor szerepkörrel rendelkező regisztrált felhasználók) az összes felhasználó adatait tudják módosítani. Ennél a műveletnél a webszerveren végrehajtott kérésnél az autentikációs komponens, és a felhasználói adatkezelő komponensek között történik interakció, majd sikeres műveletvégrehajtásnál perzisztálásra kerül a kérésben leírt, frissített felhasználó adathalmaz.
 
 _Felhasználói adatok módosításának szekvenciadiagramja:_
 ![08_User_Mod](https://user-images.githubusercontent.com/32219422/137576833-b17d3eb8-69b0-4826-aba6-b70db66bd62b.PNG)
@@ -197,7 +197,7 @@ _Felhasználói adatok módosításának szekvenciadiagramja:_
 
 ### 9. Felhasználó törlése
 
-Leírás: `TODO`
+Felhasználókat törölni kizárólag adminisztrátorok tudnak (természetesen bejelentkezés után), ezért ennél a műveletnél a webszerverhez érkezett kérés után az autentikációs komponenshez fordulunk, majd sikeres bejelentkezés után a felhasználói adatkezelőhöz intézett hívásokkal végrehajtjuk a felhasználói fiók törlését (felhasználói adatbázisból való törlését).
 
 _Felhasználó törlésének szekvenciadiagramja:_
 ![09_User_Delete](https://user-images.githubusercontent.com/32219422/137576834-adce0644-511e-4847-8185-44bfab451758.PNG)
@@ -215,7 +215,7 @@ A dinamikus teszteléshez pedig:
 * Valgrind (memóriaszivárgás ellen)
 
 ## Backend komponens
-`TODO`
+* Az egyes szerveroldali komponensek működésének helyességét egységtesztekkel szeretnénk belátni, valamint amennyiben szükség van rá (például több module, szolgáltatás esetén) integrációs teszteket is alkalmazunk. 
 
 ## Frontend komponens
 Ebben a komponensben nem használunk automatizált teszteket. A követelmények alapján létrehozunk egy ellenőrző listát (ami példa folyamatokat ír le különböző feltételekkel), amit manuálisan végigfutva (miközben a lépéseket végrehajtjuk) teszteljük az elvárt működést.
