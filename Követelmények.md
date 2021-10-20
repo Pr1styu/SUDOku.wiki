@@ -112,6 +112,7 @@ A rendszer használói alapján kétféle szerepkört tudunk meghatározni: felh
 Az adminisztrátorok hozzáférhetnek személyes adatokhoz, felhasználói fiókokat törölhetnek, moderálhatnak. Az ő (és a többi felhasználó) elszámoltathatóságához a tevékenységekek naplózásni fogjuk.
 
 A felhasználók és adminok személyes adatait és az autentikációhoz szükséges jelszót védenünk kell szivárgás és illetéktelen hozzáférés ellen. Azért a személyes adatokat titkosítani fogjuk a tárolás és az átvitel során, a jelszavakat pedig biztonságosan fogjuk tárolni (hashelés és sózás). A felhasználói fiókok biztonságához jelszó policy-t dolgoztunk ki.
+
 A jelszó policy a következő:
 * A jelszónak legalább 8 karakter hosszúnak kell lennie
 * A jelszónak tartalmaznia kell legalább egy számot, egy szimbólumot és egy nagy betűt
