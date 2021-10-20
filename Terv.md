@@ -220,3 +220,4 @@ A dinamikus teszteléshez pedig:
 
 ## Frontend komponens (React)
 Ebben a komponensben nem használunk automatizált teszteket. A követelmények alapján létrehozunk egy ellenőrző listát (ami példa folyamatokat ír le különböző feltételekkel), amit manuálisan végigfutva (miközben a lépéseket végrehajtjuk) teszteljük az elvárt működést.
+A Coding Standard betartásáért az ESLintet használjuk, ami segít a jól bevált Javascriptes best-practice-ek és irányelvek betartásához, továbbá az ehhez csatolható Prettier nevű kód formázót.
