@@ -5,7 +5,7 @@ A natív komponens statikus teszteléséhez a következő eszközöket használj
 * CLion default static analysis
 * Sonarqube
 
-A dinamikus teszteléshet pedig:
+A dinamikus teszteléshez pedig:
 * Valgrind (memóriaszivárgás ellen)
 
 ## Backend komponens
