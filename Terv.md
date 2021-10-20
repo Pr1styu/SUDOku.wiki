@@ -215,7 +215,8 @@ A dinamikus teszteléshez pedig:
 * Valgrind (memóriaszivárgás ellen)
 
 ## Backend komponensek (Java Spring)
-* Az egyes szerveroldali komponensek működésének helyességét egységtesztekkel szeretnénk belátni, valamint amennyiben szükség van rá (például több module, szolgáltatás esetén) integrációs teszteket is alkalmazunk. 
+* Az egyes szerveroldali komponensek működésének helyességét egységtesztekkel szeretnénk belátni, valamint amennyiben szükség van rá (például több module, szolgáltatás esetén) integrációs teszteket is alkalmazunk.
+* Biztonsági aspektusokat szem előtt tartva használni tervezzük a SpotBugs és Sonarqube statikus kódelemzési eszközöket, valamint a modern IntelliJ IDEA fejlesztői környezetben implementáljuk a szerveroldali alkalmazást, így kvázi Coding Standardként a beépített kódminőséget javító intelmeket, valamint a CheckStyle-IDEA plugin iránymutatásait követjük, ezzel egyszerre megfontoljuk a Sonar JavaCode Quality and Code Security elemzéseit is.
 
 ## Frontend komponens (React)
 Ebben a komponensben nem használunk automatizált teszteket. A követelmények alapján létrehozunk egy ellenőrző listát (ami példa folyamatokat ír le különböző feltételekkel), amit manuálisan végigfutva (miközben a lépéseket végrehajtjuk) teszteljük az elvárt működést.
