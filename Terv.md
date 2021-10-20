@@ -118,9 +118,9 @@ A jelszó policy a következő:
 
 # Architektúra tervek
 
-[[https://github.com/Pr1styu/SUDOku/blob/main/wiki/szb_component_d.png]]
-
 ## A rendszer struktúrája
+
+[[https://github.com/Pr1styu/SUDOku/blob/main/wiki/szb_component_d.png]]
 
 ## A rendszer viselkedése
 A rendszer viselkedésének bemutatásához szekvenciadiagramokat használunk. Nagyjából minden use-casehez egy diagram készült, ami megmutatja a rendszer komponenseinek  interakcióját normális és kivételes esetekben is.
