@@ -1,6 +1,4 @@
-Welcome to the SUDOku wiki!
+Üdv a SUDOku wikin!
 
-Első fázishoz tartozó oldalak:
-* [[Követelmények]]
-* [[Architektúra tervek]]
-* [[Tesztelési tervek]]
+A terv:
+* [[Terv]]
