@@ -116,5 +116,5 @@ A felhasználók és adminok személyes adatait és az autentikációhoz szüks�
 A jelszó policy a következő:
 * A jelszónak legalább 8 karakter hosszúnak kell lennie
 * A jelszónak tartalmaznia kell legalább egy számot, egy szimbólumot és egy nagy betűt
-* A jelszó nem lehet könnyen kitalálható (pl.: password01 vagy 123456)
+* A jelszó nem tartalmazhet általános jelszavakat (pl.: password, admin stb)
 
