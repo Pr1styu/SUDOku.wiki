@@ -118,6 +118,7 @@ A jelszó policy a következő:
 
 # Architektúra tervek
 
+[[https://github.com/Pr1styu/SUDOku/blob/a5e7b1c837c054c2f753c608472a7329aeced9cd/wiki/szb_component_d.png]]
 
 ## A rendszer struktúrája
 `TODO` BDD/IBD, felhasználói interfészeket össze kell gyűjteni (mit tud csinálni)
