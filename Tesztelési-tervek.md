@@ -1,6 +1,10 @@
-Ez ha jól nézem nincs a gyak doksiban
-//szöveg arról, hogy a tesztelés nagyon fontos
-# Funkcionális
-//hogyan akarjuk majd tesztelni, mind a 3 komponenshez lehet jó lenne valami
+## Natív komponens
+A natív komponens statikus teszteléséhez a következő eszközöket használjuk:
+* CLion default static analysis
+* Sonarqube
+A dinamikus teszteléshet pedig:
+* Valgrind (memóriaszivárgás ellen)
 
-# Biztonsági
+## Backend komponens
+
+## Frontend komponens
