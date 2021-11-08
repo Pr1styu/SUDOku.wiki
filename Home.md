@@ -4,4 +4,4 @@ A terv:
 * [[Terv]]
 
 A CAFF fájfeldolgóhoz tartozó wiki:
-* [[CAFF Parser]]
+* [[CAFF Parser (Native Component)]]
