@@ -5,7 +5,7 @@
 3. Futtassuk a következő parancsot: make
 4. Futtassuk az alkalmazást a következő paranccsal: ./CAFFParser
 
-Lehetséges a projektet fordítani CLion program segítségével is (alapból tartalmaz CMake-et).
+Lehetséges a CMakelists.txt feldolgozása CLion program segítségével is (alapból tartalmaz CMake-et).
 
 ## CAFFParser futtatása (Windows)
 
@@ -18,7 +18,7 @@ A CMake elérhető Windows-ra is, ahol GUI segítségével tudjuk létrehozni az
 
 A Visual studio esetében szükséges telepíteni a C++ fordító komponenseket (MSVC-nek elégnek kell lennie) és a Windows SDK is szükséges lehet.
 
-Lehetséges a projektet fordítani Visual Studio-n (CMake tools komponens telepítése szükséges hozzá a Visual Studio installerrel), vagy CLion-on is (alapból tartalmaz CMake-et).
+Lehetséges a CMakelists.txt feldolgozása Visual Studio-n (CMake tools komponens telepítése szükséges hozzá a Visual Studio installerrel), vagy CLion-on (alapból tartalmaz CMake-et).
 
 
 ## A natív komponens használata
