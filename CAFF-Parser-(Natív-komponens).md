@@ -52,4 +52,4 @@ A következő visszatérési értékek lehetségesek:
 * 58 Nem nyitható meg a txt kimeneti fájl (pl.: Hiányzó mappák miatt)
 
 ## Tesztelés
-A valgrind-ot lefuttatva nem találtunk memóriaszivárgást.
+A CLion static analysis tool alapján az elkészült komponens kódjában nincsen error. A valgrind-ot lefuttatva nem találtunk memóriaszivárgást.
