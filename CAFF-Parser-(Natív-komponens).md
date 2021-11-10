@@ -18,7 +18,7 @@ A CMake elérhető Windows-ra is, ahol GUI segítségével tudjuk létrehozni az
 
 CAFFParser -i <caff fájl helye> <-of> <jpeg kimeneti helye és neve> <-ot> <metaadatoknak a kimeneti helye és neve>
 
-Egyedül a caff fájl elérhetőségét kötelező megadni.
+Egyedül a caff fájl elérhetőségét kötelező megadni, ha nem adunk meg kimenetet a jpeg-nek vagy a txt-nek, akkor azok nem kerülnek létrehozásra.
 
 Példa: CAFFParser -of "hello.jpeg" -i "C:\Users\ABC\CLionProjects\SUDOku\NativeComponent\CAFFTest\3.caff" -ot "txtout.txt"
 
@@ -26,3 +26,25 @@ Példa: CAFFParser -of "hello.jpeg" -i "C:\Users\ABC\CLionProjects\SUDOku\Native
 A libjpeg-9d mappában található a jpeg feldolgozó, ez egy jól ismert sokak által használt könytár a jpeg-ek kezelésére.
 Link a könyvtárhoz: https://ijg.org/
 
+##Hibakódok
+Előfordulhat, hogy az alkalmazás valamilyen hibába fut, ilyenkor a visszatérési értéke alapján megállapítható a hiba.
+A következő visszatérési értékek lehetségesek:
+* 1 -i kapcsoló nem található.
+* 2 Nem megfelelő az argumentumok száma (3, 5 vagy 7 lehet a kapcsolókkal és a program elérési útjával együtt).
+* 3 Az input fájl nem nyitható meg.
+* 4 Az argumentumok formátuma hibás (Az -i kapcsoló rossz helyen van 3 argumentum esetében)
+* 5 Az input fájl nem nyitható meg (>3 argumentum esetén).
+* 6 Az -i kapcsoló az argumentum lista legvégén található.
+* 8 A kimenet elérési útjában nem szerepel a fájl neve.
+* 9 A kimeti fájlnak hibás a kiterjesztése (pl.: jpeg helyett png).
+* 10 Az -of kapcsoló az agrumentum lista legvégén található.
+* 11 Az -ot kapcsoló az agrumentum lista legvégén található.
+* 50 A CAFF fájl első blokkja nem a fejléc.
+* 51 A magic rész nem a CAFF szót tartalmazza.
+* 52 A második blokk nem a credits blokk.
+* 53 Nem animációs (CIFF) blokk az adott blokk.
+* 54 A magic rész az animációs blokkon belül nem a CIFF értéket tartalmazza.
+* 55 Hibás tartalom méret.
+* 56 A fájlvége és az olvasás vége nem ugyanott található
+* 57 Nem nyitható meg a jpeg kimeneti fájl (pl.: Hiányzó mappák miatt)
+* 58 Nem nyitható meg a txt kimeneti fájl (pl.: Hiányzó mappák miatt)
