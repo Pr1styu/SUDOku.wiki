@@ -50,3 +50,6 @@ A következő visszatérési értékek lehetségesek:
 * 56 A fájlvége és az olvasás vége nem ugyanott található
 * 57 Nem nyitható meg a jpeg kimeneti fájl (pl.: Hiányzó mappák miatt)
 * 58 Nem nyitható meg a txt kimeneti fájl (pl.: Hiányzó mappák miatt)
+
+## Tesztelés
+A valgrind-ot lefuttatva nem találtunk memóriaszivárgást.
