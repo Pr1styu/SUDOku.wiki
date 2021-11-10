@@ -26,7 +26,8 @@ Példa: CAFFParser -of "hello.jpeg" -i "C:\Users\ABC\CLionProjects\SUDOku\Native
 A libjpeg-9d mappában található a jpeg feldolgozó, ez egy jól ismert sokak által használt könytár a jpeg-ek kezelésére.
 Link a könyvtárhoz: https://ijg.org/
 
-##Hibakódok
+## Hibakódok
+
 Előfordulhat, hogy az alkalmazás valamilyen hibába fut, ilyenkor a visszatérési értéke alapján megállapítható a hiba.
 A következő visszatérési értékek lehetségesek:
 * 1 -i kapcsoló nem található.
