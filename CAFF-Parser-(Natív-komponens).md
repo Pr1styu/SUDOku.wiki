@@ -13,3 +13,16 @@ A CMake elérhető Windows-ra is, ahol GUI segítségével tudjuk létrehozni az
    3. Kattintsunk a Configure gombra, válasszuk ki a generátort (A generátort külön kell feltelepíteni, pl.: Visual Studio)
    4. Kattintsunk a Generate-re.
    5. A projekt megnyitása után a szokásos módon build-elhetjük az alkalmazást a kiválaszott programban (pl.: Visual Studio).
+
+## A natív komponens használata
+
+CAFFParser -i <caff fájl helye> <-of> <jpeg kimeneti helye és neve> <-ot> <metaadatoknak a kimeneti helye és neve>
+
+Egyedül a caff fájl elérhetőségét kötelező megadni.
+
+Példa: CAFFParser -of "hello.jpeg" -i "C:\Users\ABC\CLionProjects\SUDOku\NativeComponent\CAFFTest\3.caff" -ot "txtout.txt"
+
+## Harmadik féltől származó könyvtárak
+A libjpeg-9d mappában található a jpeg feldolgozó, ez egy jól ismert sokak által használt könytár a jpeg-ek kezelésére.
+Link a könyvtárhoz: https://ijg.org/
+
