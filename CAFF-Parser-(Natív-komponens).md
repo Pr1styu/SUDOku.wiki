@@ -16,6 +16,7 @@ A CMake elérhető Windows-ra is, ahol GUI segítségével tudjuk létrehozni az
    4. Kattintsunk a Generate-re.
    5. A projekt megnyitása után a szokásos módon build-elhetjük az alkalmazást a kiválaszott programban (pl.: Visual Studio).
 
+A Visual studio esetében szükséges telepíteni a C++ fordító komponenseket (MSVC-nek elégnek kell lennie) és a Windows SDK is szükséges lehet.
 
 Lehetséges a projektet fordítani Visual Studio-n (CMake tools komponens telepítése szükséges hozzá a Visual Studio installerrel), vagy CLion-on is (alapból tartalmaz CMake-et).
 
