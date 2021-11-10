@@ -1,16 +1,16 @@
 ## CAFFParser futtatása (Ubuntu)
 
-1. Klónozzuk a repót majd navigáljunk abba a mappába, ahol a CMakeLists.txt van (SUDOku/NativeComponent).
+1. A projekthez tartozó GitHub repository klónozása utána navigáljunk abba a mappába, ahol a CMakeLists.txt található (SUDOku/NativeComponent).
 2. A Makefile-t a következő paranccsal hozhatjuk létre: -cmake CMakeLists.txt (Szükséges hozzá a cmake, telepíthető az apt install cmake paranncsal).
 3. Futtassuk a következő parancsot: make
 4. Futtassuk az alkalmazást a következő paranccsal: ./CAFFParser
 
 ## CAFFParser futtatása (Windows)
 
-A CMake elérhető Windows-ra is, ahol GUI segítségével tudjuk létrehozni az alkalmazás fordításához szükséges fájlokat például Visual Studio vagy CodeBlock segítségével.
-   1. Source code-nak tallózzunk be a NativeComonent mappát (ahol a CMakeList.txt fájl van)
-   2. Where to build-nek tallózzunk be egy másik mappát
-   3. Kattintsunk a Configure gombra, válasszuk ki a generátort (A generátort külön kell feltelepíteni, pl.: Visual Studio)
+A CMake elérhető Windows-ra is, ahol GUI segítségével tudjuk létrehozni az alkalmazás fordításához szükséges fájlokat (például Visual Studio vagy CodeBlocks segítségével).
+   1. Source code: a NativeComponent mappa (ahol a CMakeList.txt fájl található)
+   2. Where to build: egy tetszőleges (Source code-tól eltérő) mappa
+   3. Kattintsunk a Configure gombra, válasszuk ki a generátort (a generátort külön kell feltelepíteni, pl.: Visual Studio).
    4. Kattintsunk a Generate-re.
    5. A projekt megnyitása után a szokásos módon build-elhetjük az alkalmazást a kiválaszott programban (pl.: Visual Studio).
 
@@ -52,4 +52,6 @@ A következő visszatérési értékek lehetségesek:
 * 58 Nem nyitható meg a txt kimeneti fájl (pl.: Hiányzó mappák miatt)
 
 ## Tesztelés
-A CLion static analysis tool alapján az elkészült komponens kódjában nincsen error. A Valgrind-ot lefuttatva nem találtunk memóriaszivárgást.
+A _CLion static analysis tool_ alapján az elkészült komponens kódjában nincsen error, a jelzett warning-ok (pl. változónév typo, struct adattagja nem private) a működésben problémát nem okoznak.
+
+A _Valgrind_-ot lefuttatva nem találtunk memóriaszivárgást.
