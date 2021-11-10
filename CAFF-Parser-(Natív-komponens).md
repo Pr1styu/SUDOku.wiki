@@ -7,7 +7,7 @@
 
 Lehetséges a CMakelists.txt feldolgozása CLion program segítségével is (alapból tartalmaz CMake-et).
 
-## CAFFParser futtatása (Windows)
+## CAFFParser futtatása (Windows 10)
 
 A CMake elérhető Windows-ra is, ahol GUI segítségével tudjuk létrehozni az alkalmazás fordításához szükséges fájlokat (például Visual Studio vagy CodeBlocks segítségével).
    1. Source code: a NativeComponent mappa (ahol a CMakeList.txt fájl található)
@@ -16,9 +16,9 @@ A CMake elérhető Windows-ra is, ahol GUI segítségével tudjuk létrehozni az
    4. Kattintsunk a Generate-re.
    5. A projekt megnyitása után a szokásos módon build-elhetjük az alkalmazást a kiválaszott programban (pl.: Visual Studio).
 
-A Visual studio esetében szükséges telepíteni a C++ fordító komponenseket (MSVC-nek elégnek kell lennie) és a Windows SDK is szükséges lehet.
+A Visual studio esetében szükséges telepíteni a C++ fordító komponenseket (MSVC-nek elégnek kell lennie) és a Windows 10 SDK-t.
 
-Lehetséges a CMakelists.txt feldolgozása Visual Studio-n (CMake tools komponens telepítése szükséges hozzá a Visual Studio installerrel), vagy CLion-on (alapból tartalmaz CMake-et).
+Lehetséges a CMakelists.txt feldolgozása Visual Studio-n (CMake tools és Windows 10 SDK komponens telepítése szükséges hozzá a Visual Studio installerrel), vagy CLion-on (alapból tartalmaz CMake-et).
 
 
 ## A natív komponens használata
