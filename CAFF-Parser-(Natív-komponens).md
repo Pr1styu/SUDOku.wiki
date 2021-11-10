@@ -29,6 +29,7 @@ Link a könyvtárhoz: https://ijg.org/
 ## Hibakódok
 
 Előfordulhat, hogy az alkalmazás valamilyen hibába fut, ilyenkor a visszatérési értéke alapján megállapítható a hiba. Ha 0 a visszatérési érték, akkor a program megfelelően futott le.
+
 A következő visszatérési értékek lehetségesek:
 * 1 -i kapcsoló nem található.
 * 2 Nem megfelelő az argumentumok száma (3, 5 vagy 7 lehet a kapcsolókkal és a program elérési útjával együtt).
