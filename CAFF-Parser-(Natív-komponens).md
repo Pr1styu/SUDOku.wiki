@@ -20,6 +20,8 @@ A Visual studio esetében szükséges telepíteni a C++ fordító komponenseket 
 
 Lehetséges a CMakelists.txt feldolgozása Visual Studio-n (CMake tools és Windows 10 SDK komponens telepítése szükséges hozzá a Visual Studio installerrel), vagy CLion-on (alapból tartalmaz CMake-et).
 
+A CAFFParser.exe futtatásához szükség van a Common C Runtime könyvtárakra. Ha nem fut a CAFFParser alapból a Windows 10 SDK telepítése szükséges.
+
 
 ## A natív komponens használata
 
