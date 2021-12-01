@@ -3,5 +3,5 @@
 A terv:
 * [[Terv]]
 
-A CAFF fájfeldolgóhoz tartozó wiki:
-* [[CAFF Parser (Natív komponens)]]
+A végleges dokumentáció:
+* [[CAFF Dukomentáció]]
