@@ -5,7 +5,7 @@ A dokumentációt 3 részre osztottuk, ezek alább olvashatóak.
 ## Tesztelés
 A backend megfelelő működésének belátására a következő teszteket használtuk:
 1. CAFFRepositoryTest
-1.1 testFindByName
+1. 1. testFindByName
 1.1 testFindAll
 1.1 testRemove
 1.1 testInsert
