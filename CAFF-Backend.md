@@ -39,3 +39,7 @@ A backend megfelelő működésének belátására a következő teszteket haszn
     1. testGetALlCommentsForCaffFile
     1. testAddCommentToCaffFile
     1. testTryAddCommentToNonExistingCaffFile
+
+## Lefedettség:
+
+## Sonarqube:
