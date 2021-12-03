@@ -26,7 +26,7 @@ A backend megfelelő működésének belátására a következő teszteket haszn
     1. shouldReturnCommentsForCaffFile
     1. shouldAddCommentSuccessfully
     1. shouldReturnNotFoundWhenAddingComment
-    1. CAFFServiceTest
+1. CAFFServiceTest
     1. testFindById
     1. testMetaData
     1. testCRUD
