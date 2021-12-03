@@ -2,8 +2,8 @@
 A backend megfelelő működésének belátására a következő teszteket használtuk:
 1. CAFFRepositoryTest
     1. testFindByName
-    1 testFindAll
-    1 testRemove
+    1. testFindAll
+    1. testRemove
     1. testInsert
     1. testFindByMetadata
 1. CommentRepositoryTest
