@@ -1,3 +1,7 @@
+## CAFF parser bemutatatása
+
+A natív komponens a bemeneti caff fájból kiszedi az első CIFF fájt (ha van) és azt lementi egy jpeg-be, a metadatait pedig egy json formátumú fájlba.
+
 ## CAFFParser futtatása (Ubuntu)
 
 1. A projekthez tartozó GitHub repository klónozása utána navigáljunk abba a mappába, ahol a CMakeLists.txt található (SUDOku/NativeComponent).
@@ -64,3 +68,5 @@ A következő visszatérési értékek lehetségesek:
 A _CLion static analysis tool_ alapján az elkészült komponens kódjában nincsen error, a jelzett warning-ok (pl. változónév typo, struct adattagja nem private) a működésben problémát nem okoznak.
 
 A _Valgrind_-ot lefuttatva nem találtunk memóriaszivárgást.
+
+A backend-en is tesztelésre került a natív komponens meta adat része, a json előállítása hibás volt, ezt javítottuk. 
