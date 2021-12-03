@@ -1,4 +1,4 @@
-## Tesztelés
+# Tesztelés
 A backend megfelelő működésének belátására a következő teszteket használtuk:
 1. CAFFRepositoryTest
     1. testFindByName
@@ -40,6 +40,6 @@ A backend megfelelő működésének belátására a következő teszteket haszn
     1. testAddCommentToCaffFile
     1. testTryAddCommentToNonExistingCaffFile
 
-## Lefedettség:
+## Lefedettség
 
-## Sonarqube:
+## Sonarqube
