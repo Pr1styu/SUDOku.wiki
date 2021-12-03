@@ -4,4 +4,4 @@ A terv:
 * [[Terv]]
 
 A végleges dokumentáció:
-* [[CAFF Dukomentáció]]
+* [[CAFF Dokumentáció]]
