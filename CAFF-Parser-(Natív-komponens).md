@@ -1,6 +1,6 @@
 ## CAFF parser bemutatatása
 
-A natív komponens a bemeneti caff fájból kiszedi az első CIFF fájt (ha van) és azt lementi egy jpeg-be, a metadatait pedig egy json formátumú fájlba.
+A natív komponens a bemeneti caff fájból kiszedi az első CIFF fájlt (ha van) és azt lementi egy jpeg-be, a metadatait pedig egy json formátumú fájlba.
 
 ## CAFFParser futtatása (Ubuntu)
 
