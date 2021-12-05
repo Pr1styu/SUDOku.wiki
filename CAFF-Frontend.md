@@ -62,3 +62,11 @@ CAFF fájlok feltöltése oldal:
 <br /><img src="https://user-images.githubusercontent.com/32219422/144764804-44f93335-cd5b-4702-bbad-a1c8f0fbb893.png" width="800"><br /><br />
 * Profil módosítás (névváltás): SIKERES  
 * Profil módosítás (email csere): SIKERES  
+* Fájlok böngészése: SIKERES
+* Komment hozzáadása: SIKERES
+* Keresés a fájlok között: SIKERES
+* Saját fájl törlése: SIKERES
+* Nem saját fájl törlése: SIKERES
+* Fájl feltöltése: SIKERES
+* Fájl letöltése: SIKERES
+* Kép letöltése: SIKERES
