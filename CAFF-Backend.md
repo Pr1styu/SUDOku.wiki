@@ -132,6 +132,10 @@ Itt is szükség volt egy minimális repo előkészítésre néhány kommenttel 
 
 ## Lefedettség
 
+A CAFF-Service lefedettsége 75%, ám ebben vannak konfigurációs osztályok, amik nélkül ez az érték nagyobb.
+
+Az authorizációs szerver tesztelése az erőforrás szerver és a frontend segítségével történt. Az authorizációs szerver egy szabványos megoldás, így annak a külön egység tesztelése nem volt cél.
+
 ## Sonarqube
 
 [[https://github.com/Pr1styu/SUDOku/blob/357936e23c3b301ff5f8efe2c6ce1cebc65fa679/wiki/sonar.PNG]]
