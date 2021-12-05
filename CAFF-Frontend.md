@@ -23,12 +23,4 @@ Az alkalmazás egy webalkalmazás, SPA (Single-Page Application), React.js-el k�
 ## Regisztráció
 URL: http://localhost:4200/register  
 A regisztráció az alábbi alábbi formon történik:  
-
-
-
-
-
-
-
-
-<br />![image](https://user-images.githubusercontent.com/32219422/144760998-920aed9c-e8ed-4fe6-80d5-560c5d432fde.png)<br />
+<br /><img src="https://user-images.githubusercontent.com/32219422/144760998-920aed9c-e8ed-4fe6-80d5-560c5d432fde.png" width="500"><br />
