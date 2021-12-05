@@ -11,6 +11,15 @@ Az alkalmazás egy webalkalmazás, SPA (Single-Page Application), React.js-el k�
 * **Typescript:** A Microsoft által kifejlesztett javascript kiegészítés, segítségével erősen típusossá tehetjük a nyelvet, így a típushibák nagy része kiszűrhető, a nullértékeket is ide véve, ami nagyon gyakori hiba a javascriptben.
 * **ESLint, Prettier:** Code Standard és Code Style betartását segítik elő.
 
+### Security-vel kapcsolatos funkciók
+* Oauth2 flow szerint történik a bejelentkezés: Az auth szerver oldalán beírva a felhasználónevet és jelszót átirányít minket a weboldal ("/authorized") végpontjára, ahol query paraméterben megkapott "code" paraméterrel kérést küldve az auth szerver "/token" végpontjára kapjuk meg a különböző tokeneket  (access_token, refresh_token, id_token), amiből mi az első kettőt használjuk a projektben.
+* A tokeneket localStorage-ben tároljuk, amit kiürítünk kijelentkezéskor.
+* Az access_token használatával vagyunk jogosultak a backend szolgáltatásaira, ezért ezt Bearer típusú tokenként szerepeltetjük a kérések Header-jeiben.
+* Az access_token lejáratának vizsgálata segítségével a "/token" végpontról automatikusan új tokeneket kér az alkalmazás, ha az lejárt. Ezt minden kérés elküldése előtt vizsgálja, így ez nem befolyásolja a működést, hiszen mindig érvényes tokent küldünk a Header-ben.
+* XSRF elleni védekezés érdekében cookie-ban utaztatunk XSRF-tokent.
+* CORS kérésekhez végül csak proxy-t használunk, de a back-enden kiépítettük a megfelelő védekezést.
+* A szerephez köthető (ADMIN, USER) jogokat a profil adatokból tudjuk, ez alapján a HTML kódban védekezünk (~letiltott gomb); természetesen ettől még a kérések átírásával megváltoztathatnánk a szerepkört, ekkor a backendben fog elakadni a kérés (például 403 Forbidden) hibával, amiről egy Snackbar (értesítéseket jelző információs sáv a bal alsó sarokban) tájékoztat a frontenden.
+
 ## Regisztráció
 URL: http://localhost:4200/register
 
