@@ -49,10 +49,16 @@ A tervezett REST API a Swagger UI-ról:
 
 ![User-Controller](https://github.com/Pr1styu/SUDOku/blob/main/wiki/user-controller.jpg)
 ## Adatmodell
-
-# CAFF Feldolgozó
-
+![caff-db](https://github.com/Pr1styu/SUDOku/blob/main/wiki/caff-db.jpg)
+A CAFF fájlok reprezentálására egy egyszerű JPA entitást vettünk fel, melyhez a kommentek tárolására a Comment entitás tartozik.
 # Naplózás
+A naplófájlokat az egyes komponensekhez az audit mappa alá tároljuk. Ez tartalmazza az egyes klienshívásokhoz tartozó naplóbejegyzéseket, melyek mind a CAFF fájlokhoz mind az egyes adatbázisműveletekhez definiálva lettek.
+# CAFF Feldolgozó
+A CAFF fájlokat és a feldolgozásukkal generált előnézetet és metaadatokat az adatbázisban tároljuk, nem a fájlrendszerben.
+A CAFF feldolgozásra azt a megközelítést választottuk, hogy a feldolgozásuk idejére generálunk egy véletlen nevet, amivel lementjük a fájlrendszerbe.
+Ezt követően a megfelelően felparaméterezett natív komponenst meghívjuk, majd a létrehozott "kimeneti" fájlokat visszaolvassuk és kivonjuk a szükséges adatokat belőlük.
+Ezzel szándékunk szerint megnehezítjük a különböző command injection típusú támadásokat, hiszen elimináljuk a felhasználó által megadható adatok beillesztését a natív komponens inputjába/paraméterei közül, illetőleg a bináris adatbázisban való tárolásával valamelyest nehezítünk az elérhetőségén.
+A feldolgozás során valamennyi lépést naplózunk, valamint a natív program kimenetét is megtartjuk ellenőrzés, nyomonkövethetőség céljából.
 
 
 # Biztonsági megfontolások
