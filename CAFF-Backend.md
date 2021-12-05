@@ -25,8 +25,7 @@ Mindkét komponens saját elszeparált adatbázissal rendelkezik és REST API-n 
 ## Projekt struktúra
 A fejlesztés során kialakításra kerül a multi-module konfiguráció a Gradle buildrendszerhez (common, auth-server és caff-service modulok), s a lokális fejlesztőkörnyezethez hozzácsatoltuk a Sonarqube-ot a SonarLint plugin alkalmazásával, továbbá a GitHubon is létrehoztunk 'CI' jobot, mely minden commit beküldésével triggereli az automatizált teszteket és a Sonar elemzését is.
 ## Rétegezés
-A SpringBoot alkalmazások belső felépítésének kialakítása a Presentation-Domain-Data mintát követik, bizonyos egyedi megoldásokat alkalmazva.
-Forrás: https://martinfowler.com/bliki/PresentationDomainDataLayering.html
+A SpringBoot alkalmazások belső felépítésének kialakítása a [Presentation-Domain-Data](https://martinfowler.com/bliki/PresentationDomainDataLayering.html) mintát követik, bizonyos egyedi megoldásokat alkalmazva.
 Az data package-ben található domain package alatt az egyes adatbázis entitások osztályai
 találhatók. Az ORM leképezésre és az adatbázismodell megvalósítására a Spring Data JPA projektet
 használtuk. Ez egyrészt a Hibernate JPA implementációt nyújtja az objektumok adatbázisba való
@@ -55,7 +54,6 @@ Az alkalmazás kialakítása során követtük a REST konvencióit, és HTTP met
 az egyes erőforrásokkal végezhető műveleteket. A végpontok mindegyike védett, nem hitelesített felhasználó számára csak a regisztrációs végpont elérhető.
 ## Adatmodell
 ![caff-db](https://github.com/Pr1styu/SUDOku/blob/main/wiki/caff-db.jpg)
-
 A CAFF fájlok reprezentálására egy egyszerű JPA entitást vettünk fel, melyhez a kommentek tárolására a Comment entitás tartozik.
 Az adatbázis modellt vizualizáló diagram az alkalmazott fejlesztőkörnyezetből, az IntelliJ IDEAból
 került legenerálására a beépített Persistence View-ból. Ez az eszköz nem szabványos ER megjelenítő,
@@ -74,10 +72,9 @@ Ezt követően a megfelelően felparaméterezett natív komponenst meghívjuk, m
 Ezzel szándékunk szerint megnehezítjük a különböző command injection típusú támadásokat, hiszen elimináljuk a felhasználó által megadható adatok beillesztését a natív komponens inputjába/paraméterei közül, illetőleg a bináris adatbázisban való tárolásával valamelyest nehezítünk az elérhetőségén.
 A feldolgozás során valamennyi lépést naplózunk, valamint a natív program kimenetét is megtartjuk ellenőrzés, nyomonkövethetőség céljából.
 
-
 # Biztonsági megfontolások
 Hitelesítési folyamat megvalósítására a Spring Authorization Server projektet használtuk.
-A Spring Authorization Server a Spring keretrendszer egyik legfrissebb nyílt forráskódú projektje, mely
+A [Spring Authorization Server](https://github.com/spring-projects/spring-authorization-server) a Spring keretrendszer egyik legfrissebb nyílt forráskódú projektje, mely
 támogatást nyújt az OAuth 2.1 Authorization Framework funkcióinak megvalósításához és OpenID
 Connect 1.0 protokoll bizonyos elemeit is tartalmazza.
 Ezen projekt felhasználásával tehát a Java világban elterjedt Springes ökoszisztéma teljes
