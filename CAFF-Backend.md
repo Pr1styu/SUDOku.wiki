@@ -49,20 +49,10 @@ A tervezett REST API a Swagger UI-ról:
 
 ![User-Controller](https://github.com/Pr1styu/SUDOku/blob/main/wiki/user-controller.jpg)
 ## Adatmodell
-![caff-db](https://github.com/Pr1styu/SUDOku/blob/main/wiki/caff-db.jpg)
 
-A CAFF fájlok reprezentálására egy egyszerű JPA entitást vettünk fel, melyhez a kommentek tárolására a Comment entitás tartozik.
-Az adatbázis modellt vizualizáló diagram az alkalmazott fejlesztőkörnyezetből, az IntelliJ IDEAból
-került legenerálására a beépített Persistence View-ból. Ez az eszköz nem szabványos ER megjelenítő,
-azonban egy könnyen érthető és igényes megjelenítésű diagramot készít.
-# Naplózás
-A naplófájlokat az egyes komponensekhez az audit mappa alá tároljuk. Ez tartalmazza az egyes klienshívásokhoz tartozó naplóbejegyzéseket, melyek mind a CAFF fájlokhoz mind az egyes adatbázisműveletekhez definiálva lettek.
 # CAFF Feldolgozó
-A CAFF fájlokat és a feldolgozásukkal generált előnézetet és metaadatokat az adatbázisban tároljuk, nem a fájlrendszerben.
-A CAFF feldolgozásra azt a megközelítést választottuk, hogy a feldolgozásuk idejére generálunk egy véletlen nevet, amivel lementjük a fájlrendszerbe.
-Ezt követően a megfelelően felparaméterezett natív komponenst meghívjuk, majd a létrehozott "kimeneti" fájlokat visszaolvassuk és kivonjuk a szükséges adatokat belőlük.
-Ezzel szándékunk szerint megnehezítjük a különböző command injection típusú támadásokat, hiszen elimináljuk a felhasználó által megadható adatok beillesztését a natív komponens inputjába/paraméterei közül, illetőleg a bináris adatbázisban való tárolásával valamelyest nehezítünk az elérhetőségén.
-A feldolgozás során valamennyi lépést naplózunk, valamint a natív program kimenetét is megtartjuk ellenőrzés, nyomonkövethetőség céljából.
+
+# Naplózás
 
 
 # Biztonsági megfontolások
@@ -147,5 +137,7 @@ A CAFF-Service lefedettsége 75%, ám ebben vannak konfigurációs osztályok, a
 Az authorizációs szerver tesztelése az erőforrás szerver és a frontend segítségével történt. Az authorizációs szerver egy szabványos megoldás, így annak a külön egység tesztelése nem volt cél.
 
 ## Sonarqube
+
+A Sonarqube egy nagyon hasznos statikus analízis eszköz volt a fejlesztés során. Sok kis hibát észrevett és még egy-két biztonsági javítást is ajánlott. A Sonarqube ajánlasait figyelembe vettük és azok alapján javítottuk a kódunkat. A fejlesztés végére minden hibár sikerült kijavítanunk, ahogyan az látható is az alábbi képen.
 
 [[https://github.com/Pr1styu/SUDOku/blob/357936e23c3b301ff5f8efe2c6ce1cebc65fa679/wiki/sonar.PNG]]
