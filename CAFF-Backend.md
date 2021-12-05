@@ -176,6 +176,9 @@ Ez esetben nemcsak a `CommentRepository`-t, hanem a `CAFFRepository`-t is mockol
   1. testRemove
   1. testInsert
 
+## TestSecurityConfig
+Ahhoz, hogy a biztonsági követelményeink ne szabjanak gátat a tesztelésnek, egy konfigurációs osztály segítségével biztosítottuk, hogy lehessen authentikált felhasználókat mockolni a tesztekben, lehessen azonosítót csatolni hozzájuk és össze lehessen kötni a mockolt id-kat `UserRole`-okkal. Ezeket a Service tesztekben és a Controller tesztekben használjuk ki.
+
 ## Lefedettség
 
 A CAFF-Service lefedettsége 75%, ám ebben vannak konfigurációs osztályok, amik nélkül ez az érték nagyobb.
