@@ -1,16 +1,64 @@
 # Fejlesztési metodológia
-
+A szerveroldali fejlesztés iteratívan történt, elsőként egy szerveroldali komponens, egy monolitikus SpringBoot alkalmazás került
+elkészítésre, amelyben egy egyszerű CAFF adatmodell, az egyes szerveroldali
+komponensek rétegeinek kialakítása, a REST API alapvető CRUD műveletei,
+felhasználókezelés, http basic hitelesítés készült el.
+A frontend és backend szinkronizációját és az együttműködést, konzisztenciát elősegítendő
+alkalmaztunk egy REST API-t bemutató, dokumentáló felületet, az OpenAPI specifikációt megvalósító Swagger UI-t, melyet a
+Springfox könyvtár generált az alkalmazáshoz. Ez tette elérhetővé, tesztelhetővé az endpointokat a
+Swagger UI-on keresztül már ebben a kezdeti fázisban. Ezáltal váltak párhuzamosan fejleszthetővé és implementálhatóvá a különböző funkciók,
+felhasználói szcenáriók.
+Megemlítendő, hogy a szerveroldalon a fejlesztés későbbi szakaszában kialakításra került két profil
+a rendszerhez: a dev profile az egyszerűbb autentikációt várta statikusan betöltött felhasználókkal, míg a
+bevezetett prod profile szolgált a rendszer bonyolultabb, OAuth2 szabványt megvalósító authorizációs
+szerver és elosztott felhasználókezelés, valamint a JWT token alkalmazására. A két profil
+kényelmesebbé tette a tesztelést is azáltal, hogy a funkcionális követelmények műveletei alapszinten
+(mint például: hozzáadás, törlés, beszúrás, kommunikáció) tesztelhetővé váltak a fejlesztés korai
+szakaszában is JWT nélkül.
 # Architektúra
 ![Architektúra](https://github.com/Pr1styu/SUDOku/blob/main/wiki/arch.drawio.png)
-# Rétegezés
 
-# REST API
+A végleges rendszer az ábrán látható felépítéssel rendelkezik.
+A CAFF Service SpringBoot komponens felelős a CAFF fájlok kezeléséért, feldolgozásáért és tárolásáért.
+Az Auth-server pedig egy szabványos OAuth2 authorizációs szervert megvalósító komponens, amely egy nagyon naprakész projekt, a Spring Authorization Server köré épül. Az új Spring Security technológiai stack felhasználásával gondoskodik a felhasználó-kezelésről, JWT tokenek kiállításáról, valamint a hitelesítés és hozzáféréskezelésben vesz részt, emellett lehetővé teszi a szerepkör és jogosultság-alapú biztonság alkalmazását a rendszerünkben.
+Mindkét komponens saját elszeparált adatbázissal rendelkezik és REST API-n keresztül kommunikál a kliensoldali React alkalmazással.
+## Rétegezés
+A SpringBoot alkalmazások belső felépítésének kialakítása a Presentation-Domain-Data mintát követik, bizonyos egyedi megoldásokat alkalmazva.
+Forrás: https://martinfowler.com/bliki/PresentationDomainDataLayering.html
+Az data package-ben található domain package alatt az egyes adatbázis entitások osztályai
+találhatók. Az ORM leképezésre és az adatbázismodell megvalósítására a Spring Data JPA projektet
+használtuk. Ez egyrészt a Hibernate JPA implementációt nyújtja az objektumok adatbázisba való
+leképezésére, másrészt a Spring Data funkcionalitását, hogy a teljes adatelérési réteg egyszerűen és gyorsan
+implementálható legyen. A data package tartalmazza az egyes Repository interfészeket, melyek
+implementációit a Spring Data készítette el kódgenerálással.
+Az üzleti logikai réteg a service package által került megvalósításra mindkét komponensben. Az
+egyes Service osztályok felelősek a főbb funkciók megvalósításáért, valamint az adatelérési réteg
+összekötéséért a megjelenítési réteggel: a controllerekkel és az egyes leképezéseket kezelő
+osztályokkal. Ez főként a Spring keretrendszer segítségével, függőséginjektálással történik.
+A presentation package tartalmazza a Spring REST API-t megvalósító Controller osztályokat (controller pacakge),
+valamint a data transfer object (DTO) mintát használó osztályokat (dto pacakge), valamint az ehhez kapcsolódó
+entitás-DTO leképezéseket megvalósító metódusokat (mapping pacakge), mely szintén kódgenerálással történik, a MapStruct eszköz
+felhasználásával.
+A config package általános konfigurációkat tartalmaz (például biztonsághoz kapcsolódó
+beállítások, különböző keretrendszert vezérlő konfigurációs Beanek formájában), azzal a különbséggel,
+hogy az auth-server komponens esetén a legfontosabb funkció, tehát az OAuth2
+authorizációs szerver funkcionalitásai is itt kerülnek definiálásra.
+## REST API
 
-# Adatmodell
+## Adatmodell
 
 # CAFF Feldolgozó
 
+# Naplózás
+
+
 # Biztonsági megfontolások
+
+A Spring Authorization Server a Spring keretrendszer egyik legfrissebb nyílt forráskódú projektje, mely
+támogatást nyújt az OAuth 2.1 Authorization Framework funkcióinak megvalósításához és OpenID
+Connect 1.0 protokoll bizonyos elemeit is tartalmazza.
+Ezen projekt felhasználásával tehát a Java világban elterjedt Springes ökoszisztéma teljes
+integrációjával lehet szabványos OAuth2 authorizációt és authentikációt megvalósítani.
 
 
 # Tesztelés
