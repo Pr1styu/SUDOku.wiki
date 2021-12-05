@@ -1,3 +1,18 @@
+# Fejlesztési metodológia
+
+# Architektúra
+
+# Rétegezés
+
+# REST API
+
+# Adatmodell
+
+# CAFF Feldolgozó
+
+# Biztonsági megfontolások
+
+
 # Tesztelés
 A backend megfelelő működésének belátására a következő teszteket használtuk:
 1. CAFFRepositoryTest
