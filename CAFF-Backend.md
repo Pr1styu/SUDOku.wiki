@@ -92,8 +92,8 @@ Az Authorization Code flow által megszerzett JWT token tartalmaz egyedi claim-e
 caff-service-ben használunk. A JWT aláírására asszimetrikus kulcspárt generál az Auth-server, így a
 caff-service a publikus kulcs lekérése után lokálisan tudja validálni a tokent és elvégezni az egyes
 biztonsághoz kapcsolódó műveleteket.
+A HTTPS kapcsolatot a kliensalkalmazásban konfiguráltuk lokálisan, önaláírt tanúsítvánnyal. Éles környezetben természetesen megfelelő módon történő tanúsítványok beszerzésére van szükség.
 Az adatbázisban tárolt jelszavakat a BCrypt beépített enkóderével kódoltuk.
-
 
 # Tesztelés
 A backendet alapos tesztelésnek vetettük alá, hogy minden egyes hibalehetőséget kiaknázhassunk. A teszteket úgy építettük fel, hogy a Repository-k szintjéről indulunk unit testekkel, utána teszteljük a Service-t, amiben a használt (már letesztelt) Repository mockolva van, végül pedig elérkezünk a Controller szintjére, ahol már a Service is mockolva van.
