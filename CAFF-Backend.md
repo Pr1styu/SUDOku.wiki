@@ -173,10 +173,14 @@ Controller szinten már a service-eket is mockolva használjuk, viszont a HTTP h
 
 ## Auth Server
 ### UserRepositoryTest
-  1. testFindByUsername
-  1. testFindAll
-  1. testRemove
-  1. testInsert
+#### Inicializáció
+Ahogy a korábbi repository teszteknél is, itt is előkészítettük az adatbázist 2 userrel.
+
+#### Tesztek
+  1. testFindByUsername: ellenőrizzük, hogy felhasználónévre történő szűrés esetén a megfelelő usert adja-e vissza.
+  1. testFindAll: megnézzük, hogy a `findAll()` visszaadja-e mindkét felhasználót.
+  1. testRemove: megvizsgáljuk, hogy törlés után csak 1 felhasználónk marad.
+  1. testInsert: új felhasználó felvétele esetén 3-an kell, hogy legyenek.
 
 ## TestSecurityConfig
 Ahhoz, hogy a biztonsági követelményeink ne szabjanak gátat a tesztelésnek, egy konfigurációs osztály segítségével biztosítottuk, hogy lehessen authentikált felhasználókat mockolni a tesztekben, lehessen azonosítót csatolni hozzájuk és össze lehessen kötni a mockolt id-kat `UserRole`-okkal. Ezen felül a szükséges esetekben JWT-t is tudunk csatolni a HTTP kérések headerjei közé, hogy ne kapjunk 403 HTTP státuszt.
