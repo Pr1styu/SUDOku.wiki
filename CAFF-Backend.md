@@ -54,6 +54,7 @@ Az alkalmazás kialakítása során követtük a REST konvencióit, és HTTP met
 az egyes erőforrásokkal végezhető műveleteket. A végpontok mindegyike védett, nem hitelesített felhasználó számára csak a regisztrációs végpont elérhető.
 ## Adatmodell
 ![caff-db](https://github.com/Pr1styu/SUDOku/blob/main/wiki/caff-db.jpg)
+
 A CAFF fájlok reprezentálására egy egyszerű JPA entitást vettünk fel, melyhez a kommentek tárolására a Comment entitás tartozik.
 Az adatbázis modellt vizualizáló diagram az alkalmazott fejlesztőkörnyezetből, az IntelliJ IDEAból
 került legenerálására a beépített Persistence View-ból. Ez az eszköz nem szabványos ER megjelenítő,
@@ -88,7 +89,7 @@ Az alkalmazás védelméről a Spring Security modul gondoskodik, melynek része
 sebezhetőségek elleni készültség, így például SQL injection és CSRF védelmet biztosít, amelyeket mi is konfiguráltunk és alkalmazunk.
 A SecurityConfig osztályok tartalmazzák a biztonsági konfigurációt a HttpSecurity DSL
 testreszabásával.
-Az Authorization Code flow által megszerzett JWT token tartalmaz egyedi claim-eket, melyek a
+Az Authorization Code flow által megszerzett JWT token tartalmaz egyedi claim-eket, melyeket a
 caff-service-ben használunk. A JWT aláírására asszimetrikus kulcspárt generál az Auth-server, így a
 caff-service a publikus kulcs lekérése után lokálisan tudja validálni a tokent és elvégezni az egyes
 biztonsághoz kapcsolódó műveleteket.
