@@ -21,6 +21,14 @@ Az alkalmazás egy webalkalmazás, SPA (Single-Page Application), React.js-el k�
 * A szerephez köthető (ADMIN, USER) jogokat a profil adatokból tudjuk, ez alapján a HTML kódban védekezünk (~letiltott gomb); természetesen ettől még a kérések átírásával megváltoztathatnánk a szerepkört, ekkor a backendben fog elakadni a kérés (például 403 Forbidden) hibával, amiről egy Snackbar (értesítéseket jelző információs sáv a bal alsó sarokban) tájékoztat a frontenden.
 
 ## Regisztráció
-URL: http://localhost:4200/register  
+URL: http://localhost:4200/register
+<br />  
 A regisztráció az alábbi alábbi formon történik:  
-<br /><img src="https://user-images.githubusercontent.com/32219422/144760998-920aed9c-e8ed-4fe6-80d5-560c5d432fde.png" width="500"><br />
+<br /><img src="https://user-images.githubusercontent.com/32219422/144760998-920aed9c-e8ed-4fe6-80d5-560c5d432fde.png" width="500"><br /><br />
+Példaadatokal kitöltve:  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144761586-bd24b15d-0189-4a2f-92c2-fa4f25d73e2f.png" width="500"><br /><br />
+Sikeres regisztráció után:  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144761750-2883e788-20ce-4f11-b751-44a7a53dc4bd.png" width="500"><br /><br />
+Hibás adatok esetén (pl. létező felhasználó vagy e-mail cím):  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144762149-999ec0eb-cc4a-4ce6-80a4-e1698a188cad.png" width="500"><br />
+<br /><img src="https://user-images.githubusercontent.com/32219422/144762424-43d0b9ba-cc43-4231-8524-81407aff48b1.png" width="500"><br /><br />
