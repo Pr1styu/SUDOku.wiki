@@ -149,24 +149,27 @@ A CAFFService-hez hasonlatosan itt is mockoljuk azokat a funkcionalitásokat, me
 Ez esetben nemcsak a `CommentRepository`-t, hanem a `CAFFRepository`-t is mockolnunk kell, mert mindkettőre épít a `CommentService`. Itt az alap teszt CAFF fájlokkal mockoltuk be a `CAFFRepository`-t, és mellette felvettünk 3 kommentet a `CommentRepository`-ban az első CAFF-hoz.
 
 #### Tesztek
-  1. testGetALlCommentsForCaffFile: itt az 1. CAFF fájlhoz vissza kell kapnunk az összes kommentet (3 db), viszont bármi egyéb id esetén üres listát kapunk.
+  1. testGetAllCommentsForCaffFile: itt az 1. CAFF fájlhoz vissza kell kapnunk az összes kommentet (3 db), viszont bármi egyéb id esetén üres listát kapunk.
   1. testAddCommentToCaffFile: a komment hozzáadásnak sikeresnek kell lennie.
   1. testTryAddCommentToNonExistingCaffFile: nem létező id-hez nem tudunk kommentet adni, ekkor a service hamissal tér vissza.
 
 ### CAFFControllerTest
-  1. shouldListAllFiles
-  1. shouldReturnCaffById
-  1. should404WhenMissingFile
-  1. shouldReturnBadRequestForUpload
-  1. shouldUploadSuccessfully
-  1. shouldDownloadCaff
-  1. shouldDeleteFileAsAdmin
-  1. shouldDeleteOwnFile
-  1. shouldFailOnDeleteOthersFile
-  1. shouldReturnCaffByMetadata
-  1. shouldReturnCommentsForCaffFile
-  1. shouldAddCommentSuccessfully
-  1. shouldReturnNotFoundWhenAddingComment
+Controller szinten már a service-eket is mockolva használjuk, viszont a HTTP hívások valódiak lesznek.
+
+#### Tesztek
+  1. shouldListAllFiles: a `CAFFService`-nél mockoljuk hogy a releváns metódusa milyen CAFF listát adjon vissza, majd meghívjuk erre a végpontot.
+  1. shouldReturnCaffById: a service-ben mockoljuk az entitást, melyet az API végpont ezután vissza is ad, ha a megfelelő id-val hívjuk.
+  1. should404WhenMissingFile: nem létező CAFF fájl azonosító esetén 404 errort várunk a Controllertől.
+  1. shouldReturnBadRequestForUpload: ebben a tesztben szándékosan nem mockoljuk a mentést a service-ben, és ennek megfelelően az API-tól bad requestet várunk.
+  1. shouldUploadSuccessfully: az előző teszttel ellentétben itt megtörténik a mock, ezért sikeresnek kell lennie az API hívásnak is, azaz HTTP 201-et kell kapnunk.
+  1. shouldDownloadCaff: a megfelelő CAFF fájl mockolása után sikeres letöltést kell tudnunk végrehajtani.
+  1. shouldDeleteFileAsAdmin: adminként bármilyen fájl törlését végre kell tudnunk hajtani.
+  1. shouldDeleteOwnFile: admin szerepkör nélkül a saját fájlunkat tudnunk kell törölni. Ehhez beállítottuk a megfelelő id-t a tulajdonviszonyokhoz.
+  1. shouldFailOnDeleteOthersFile: mások fájljait nem törölhetjük, ha nem vagyunk adminok.
+  1. shouldReturnCaffByMetadata: metaadattal történő szűrés esetén vissza kell kapnunk a `CAFFService`-től az előzetesen bemockolt 3 tesztfájlt.
+  1. shouldReturnCommentsForCaffFile: itt a `CommentServiceTest`-hez hasonlóan az 1. CAFF-hoz bemockoltunk 3 kommentet. Ezeket vissza kell kapnunk az API-tól.
+  1. shouldAddCommentSuccessfully: authentikált felhasználó tud kommentet fűzni a CAFF fájlokhoz.
+  1. shouldReturnNotFoundWhenAddingComment: nem található CAFF fájl id esetén a kommentlekérdezés is 404-et fog adni.
 
 ## Auth Server
 ### UserRepositoryTest
@@ -176,7 +179,9 @@ Ez esetben nemcsak a `CommentRepository`-t, hanem a `CAFFRepository`-t is mockol
   1. testInsert
 
 ## TestSecurityConfig
-Ahhoz, hogy a biztonsági követelményeink ne szabjanak gátat a tesztelésnek, egy konfigurációs osztály segítségével biztosítottuk, hogy lehessen authentikált felhasználókat mockolni a tesztekben, lehessen azonosítót csatolni hozzájuk és össze lehessen kötni a mockolt id-kat `UserRole`-okkal. Ezeket a Service tesztekben és a Controller tesztekben használjuk ki.
+Ahhoz, hogy a biztonsági követelményeink ne szabjanak gátat a tesztelésnek, egy konfigurációs osztály segítségével biztosítottuk, hogy lehessen authentikált felhasználókat mockolni a tesztekben, lehessen azonosítót csatolni hozzájuk és össze lehessen kötni a mockolt id-kat `UserRole`-okkal. Ezen felül a szükséges esetekben JWT-t is tudunk csatolni a HTTP kérések headerjei közé, hogy ne kapjunk 403 HTTP státuszt.
+
+Ezeket a Service tesztekben és a Controller tesztekben használjuk ki.
 
 ## Lefedettség
 
