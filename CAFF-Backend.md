@@ -22,6 +22,8 @@ A végleges rendszer az ábrán látható felépítéssel rendelkezik.
 A CAFF Service SpringBoot komponens felelős a CAFF fájlok kezeléséért, feldolgozásáért és tárolásáért.
 Az Auth-server pedig egy szabványos OAuth2 authorizációs szervert megvalósító komponens, amely egy nagyon naprakész projekt, a Spring Authorization Server köré épül. Az új Spring Security technológiai stack felhasználásával gondoskodik a felhasználó-kezelésről, JWT tokenek kiállításáról, valamint a hitelesítés és hozzáféréskezelésben vesz részt, emellett lehetővé teszi a szerepkör és jogosultság-alapú biztonság alkalmazását a rendszerünkben.
 Mindkét komponens saját elszeparált adatbázissal rendelkezik és REST API-n keresztül kommunikál a kliensoldali React alkalmazással.
+## Projekt struktúra
+A fejlesztés során kialakításra kerül a multi-module konfiguráció a Gradle buildrendszerhez (common, auth-server és caff-service modulok), s a lokális fejlesztőkörnyezethez hozzácsatoltuk a Sonarqube-ot a SonarLint plugin alkalmazásával, továbbá a GitHubon is létrehoztunk 'CI' jobot, mely minden commit beküldésével triggereli az automatizált teszteket és a Sonar elemzését is.
 ## Rétegezés
 A SpringBoot alkalmazások belső felépítésének kialakítása a Presentation-Domain-Data mintát követik, bizonyos egyedi megoldásokat alkalmazva.
 Forrás: https://martinfowler.com/bliki/PresentationDomainDataLayering.html
