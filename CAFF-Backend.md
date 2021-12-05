@@ -48,20 +48,52 @@ A tervezett REST API a Swagger UI-ról:
 ![Caff-Controller](https://github.com/Pr1styu/SUDOku/blob/main/wiki/caff-controller.jpg)
 
 ![User-Controller](https://github.com/Pr1styu/SUDOku/blob/main/wiki/user-controller.jpg)
+
+Az alkalmazás kialakítása során követtük a REST konvencióit, és HTTP metódusokra képeztük le
+az egyes erőforrásokkal végezhető műveleteket. A végpontok mindegyike védett, nem hitelesített felhasználó számára csak a regisztrációs végpont elérhető.
 ## Adatmodell
+![caff-db](https://github.com/Pr1styu/SUDOku/blob/main/wiki/caff-db.jpg)
 
-# CAFF Feldolgozó
-
+A CAFF fájlok reprezentálására egy egyszerű JPA entitást vettünk fel, melyhez a kommentek tárolására a Comment entitás tartozik.
+Az adatbázis modellt vizualizáló diagram az alkalmazott fejlesztőkörnyezetből, az IntelliJ IDEAból
+került legenerálására a beépített Persistence View-ból. Ez az eszköz nem szabványos ER megjelenítő,
+azonban egy könnyen érthető és igényes megjelenítésű diagramot készít.
+A szoftver mindkét komponense a H2 adatbázist használja. Nem éreztük szükségét más adatbázis
+termék alkalmazásának, mert az authorizációs szerver viszonylag ritkán kerül újraindításra, a Caff
+Service komponens pedig fájlba menti el az in-memory adatbázis által perzisztált adatot az alkalmazás
+leállása előtt. (Természetesen éles környezetben mindenképp teljesértékű adatbáziskezelőt használnánk mind biztonsági mind
+teljesítményi okokból kifolyólag.)
 # Naplózás
+A naplófájlokat az egyes komponensekhez az audit mappa alá tároljuk. Ez tartalmazza az egyes klienshívásokhoz tartozó naplóbejegyzéseket, melyek mind a CAFF fájlokhoz mind az egyes adatbázisműveletekhez definiálva lettek.
+# CAFF Feldolgozó
+A CAFF fájlokat és a feldolgozásukkal generált előnézetet és metaadatokat az adatbázisban tároljuk, nem a fájlrendszerben.
+A CAFF feldolgozásra azt a megközelítést választottuk, hogy a feldolgozásuk idejére generálunk egy véletlen nevet, amivel lementjük a fájlrendszerbe.
+Ezt követően a megfelelően felparaméterezett natív komponenst meghívjuk, majd a létrehozott "kimeneti" fájlokat visszaolvassuk és kivonjuk a szükséges adatokat belőlük.
+Ezzel szándékunk szerint megnehezítjük a különböző command injection típusú támadásokat, hiszen elimináljuk a felhasználó által megadható adatok beillesztését a natív komponens inputjába/paraméterei közül, illetőleg a bináris adatbázisban való tárolásával valamelyest nehezítünk az elérhetőségén.
+A feldolgozás során valamennyi lépést naplózunk, valamint a natív program kimenetét is megtartjuk ellenőrzés, nyomonkövethetőség céljából.
 
 
 # Biztonsági megfontolások
-
+Hitelesítési folyamat megvalósítására a Spring Authorization Server projektet használtuk.
 A Spring Authorization Server a Spring keretrendszer egyik legfrissebb nyílt forráskódú projektje, mely
 támogatást nyújt az OAuth 2.1 Authorization Framework funkcióinak megvalósításához és OpenID
 Connect 1.0 protokoll bizonyos elemeit is tartalmazza.
 Ezen projekt felhasználásával tehát a Java világban elterjedt Springes ökoszisztéma teljes
 integrációjával lehet szabványos OAuth2 authorizációt és authentikációt megvalósítani.
+
+A webalkalmazás funkcióinak biztosítására egyrészt a bejelentkezési folyamat, authentikáció
+biztosítására az OAuth2 Authorization Code Grant megvalósítását választottuk, valamint a hozzáféréskezelés
+szerep és jogosultság-alapú megközelítéssel történt. Ezt a UserRole és UserPermission
+osztályok látják el.
+Az alkalmazás védelméről a Spring Security modul gondoskodik, melynek része az általános
+sebezhetőségek elleni készültség, így például SQL injection és CSRF védelmet biztosít, amelyeket mi is konfiguráltunk és alkalmazunk.
+A SecurityConfig osztályok tartalmazzák a biztonsági konfigurációt a HttpSecurity DSL
+testreszabásával.
+Az Authorization Code flow által megszerzett JWT token tartalmaz egyedi claim-eket, melyek a
+caff-service-ben használunk. A JWT aláírására asszimetrikus kulcspárt generál az Auth-server, így a
+caff-service a publikus kulcs lekérése után lokálisan tudja validálni a tokent és elvégezni az egyes
+biztonsághoz kapcsolódó műveleteket.
+Az adatbázisban tárolt jelszavakat a BCrypt beépített enkóderével kódoltuk.
 
 
 # Tesztelés
