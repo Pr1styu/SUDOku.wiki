@@ -50,7 +50,11 @@ A tervezett REST API a Swagger UI-ról:
 ![User-Controller](https://github.com/Pr1styu/SUDOku/blob/main/wiki/user-controller.jpg)
 ## Adatmodell
 ![caff-db](https://github.com/Pr1styu/SUDOku/blob/main/wiki/caff-db.jpg)
+
 A CAFF fájlok reprezentálására egy egyszerű JPA entitást vettünk fel, melyhez a kommentek tárolására a Comment entitás tartozik.
+Az adatbázis modellt vizualizáló diagram az alkalmazott fejlesztőkörnyezetből, az IntelliJ IDEAból
+került legenerálására a beépített Persistence View-ból. Ez az eszköz nem szabványos ER megjelenítő,
+azonban egy könnyen érthető és igényes megjelenítésű diagramot készít.
 # Naplózás
 A naplófájlokat az egyes komponensekhez az audit mappa alá tároljuk. Ez tartalmazza az egyes klienshívásokhoz tartozó naplóbejegyzéseket, melyek mind a CAFF fájlokhoz mind az egyes adatbázisműveletekhez definiálva lettek.
 # CAFF Feldolgozó
