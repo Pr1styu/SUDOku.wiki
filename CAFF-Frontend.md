@@ -21,5 +21,14 @@ Az alkalmazás egy webalkalmazás, SPA (Single-Page Application), React.js-el k�
 * A szerephez köthető (ADMIN, USER) jogokat a profil adatokból tudjuk, ez alapján a HTML kódban védekezünk (~letiltott gomb); természetesen ettől még a kérések átírásával megváltoztathatnánk a szerepkört, ekkor a backendben fog elakadni a kérés (például 403 Forbidden) hibával, amiről egy Snackbar (értesítéseket jelző információs sáv a bal alsó sarokban) tájékoztat a frontenden.
 
 ## Regisztráció
-URL: http://localhost:4200/register
+URL: http://localhost:4200/register  
+A regisztráció az alábbi alábbi formon történik:  
 
+
+
+
+
+
+
+
+<br />![image](https://user-images.githubusercontent.com/32219422/144760998-920aed9c-e8ed-4fe6-80d5-560c5d432fde.png)<br />
