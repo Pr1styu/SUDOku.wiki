@@ -43,11 +43,15 @@ Az alábbi gomb segítségével tudunk bejelentkezni:
 Belépés után a profil oldalra kerülünk.
 
 ## Oldalak bemutatása
+URL: http://localhost:4200/home  
 Az alkalmazás kinézete és kezdőlap:  
 <br /><img src="https://user-images.githubusercontent.com/32219422/144764154-77283245-214d-4d12-9e47-86dcdf1ee27d.png" width="800"><br /><br />
+URL: http://localhost:4200/profile  
 Profil oldal:  
 <br /><img src="https://user-images.githubusercontent.com/32219422/144764203-44f54113-c95b-443b-adb8-679d9c445a76.png" width="800"><br /><br />
+URL: http://localhost:4200/browse  
 CAFF fájlok böngészése oldal:  
 <br /><img src="https://user-images.githubusercontent.com/32219422/144764433-e0a49a92-97fe-44d3-8379-6b2bd7c92107.png" width="800"><br /><br />
+URL: http://localhost:4200/addcaff  
 CAFF fájlok feltöltése oldal:  
 <br /><img src="https://user-images.githubusercontent.com/32219422/144764518-9a9f4f90-1faa-4240-9793-69ae02533895.png" width="800"><br /><br />
