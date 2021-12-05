@@ -41,3 +41,13 @@ Az alábbi gomb segítségével tudunk bejelentkezni:
 Átírányítást kapunk az auth server bejelentkező formjára:  
 <br /><img src="https://user-images.githubusercontent.com/32219422/144763296-1206e8d5-b431-4413-893c-fba956b4b048.png" width="500"><br /><br />
 Belépés után a profil oldalra kerülünk.
+
+## Oldalak bemutatása
+Az alkalmazás kinézete és kezdőlap:  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144764154-77283245-214d-4d12-9e47-86dcdf1ee27d.png" width="800"><br /><br />
+Profil oldal:  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144764203-44f54113-c95b-443b-adb8-679d9c445a76.png" width="800"><br /><br />
+CAFF fájlok böngészése oldal:  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144764433-e0a49a92-97fe-44d3-8379-6b2bd7c92107.png" width="800"><br /><br />
+CAFF fájlok feltöltése oldal:  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144764518-9a9f4f90-1faa-4240-9793-69ae02533895.png" width="800"><br /><br />
