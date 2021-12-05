@@ -133,3 +133,5 @@ Itt is szükség volt egy minimális repo előkészítésre néhány kommenttel 
 ## Lefedettség
 
 ## Sonarqube
+
+[[https://github.com/Pr1styu/SUDOku/blob/357936e23c3b301ff5f8efe2c6ce1cebc65fa679/wiki/sonar.PNG]]
