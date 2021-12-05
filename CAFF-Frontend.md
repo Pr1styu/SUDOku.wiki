@@ -32,3 +32,12 @@ Sikeres regisztráció után:
 Hibás adatok esetén (pl. létező felhasználó vagy e-mail cím):  
 <br /><img src="https://user-images.githubusercontent.com/32219422/144762149-999ec0eb-cc4a-4ce6-80a4-e1698a188cad.png" width="500"><br />
 <br /><img src="https://user-images.githubusercontent.com/32219422/144762424-43d0b9ba-cc43-4231-8524-81407aff48b1.png" width="500"><br /><br />
+
+## Bejelentkezés
+URL: http://localhost:4200/register
+<br />  
+Az alábbi gomb segítségével tudunk bejelentkezni:  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144763222-9db248ed-85b6-47e8-8584-d9285d4f5fbf.png" width="500"><br /><br />
+Átírányítást kapunk az auth server bejelentkező formjára:  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144763296-1206e8d5-b431-4413-893c-fba956b4b048.png" width="500"><br /><br />
+Belépés után a profil oldalra kerülünk.
