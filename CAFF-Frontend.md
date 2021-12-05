@@ -63,10 +63,22 @@ CAFF fájlok feltöltése oldal:
 * Profil módosítás (névváltás): SIKERES  
 * Profil módosítás (email csere): SIKERES  
 * Fájlok böngészése: SIKERES
-* Komment hozzáadása: SIKERES
-* Keresés a fájlok között: SIKERES
-* Saját fájl törlése: SIKERES
-* Nem saját fájl törlése: SIKERES
-* Fájl feltöltése: SIKERES
-* Fájl letöltése: SIKERES
-* Kép letöltése: SIKERES
+* Komment hozzáadása: SIKERES  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144764973-36105b34-0325-449c-a59e-46e7ef1fdf6c.png" width="300">
+<br /><img src="https://user-images.githubusercontent.com/32219422/144764968-3a16019d-4f31-4c2f-9deb-45781f26afa4.png" width="800">
+<br /><img src="https://user-images.githubusercontent.com/32219422/144764979-7f71066a-d4ce-44b6-b55c-176212f7db9a.png" width="500"><br /><br />
+* Keresés a fájlok között: SIKERES  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144765304-33c1aab4-4dba-450c-9026-ef09e917ed46.png" width="800"><br /><br />
+* Saját fájl törlése: SIKERES  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144765067-4029bf56-b5a6-40d0-880b-511bc5350086.png" width="300"><br /><br />
+* Nem saját fájl törlése: SIKERES  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144765067-4029bf56-b5a6-40d0-880b-511bc5350086.png" width="300"><br /><br />
+* Fájl feltöltése: SIKERES  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144765078-ab186fbf-f15a-46a4-afc7-b199af5e7b56.png" width="300">
+<br /><img src="https://user-images.githubusercontent.com/32219422/144765082-e571d23a-a242-4cc4-ad29-861ff5e94a21.png" width="800"><br /><br />
+* Fájl letöltése: SIKERES  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144765013-3074e1a1-936e-4911-9635-62161ed7475d.png" width="500"><br /><br />
+* Kép letöltése: SIKERES  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144765034-9c006d4e-0d03-4441-b822-fd31a6e96ed6.png" width="800">
+<br /><img src="https://user-images.githubusercontent.com/32219422/144765043-b2626dc5-a9f8-42ba-866a-bc14a9d3fc15.png" width="500"><br /><br />
+
