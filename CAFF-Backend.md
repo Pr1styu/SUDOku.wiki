@@ -44,7 +44,10 @@ beállítások, különböző keretrendszert vezérlő konfigurációs Beanek fo
 hogy az auth-server komponens esetén a legfontosabb funkció, tehát az OAuth2
 authorizációs szerver funkcionalitásai is itt kerülnek definiálásra.
 ## REST API
+A tervezett REST API a Swagger UI-ról:
+![Caff-Controller](https://github.com/Pr1styu/SUDOku/blob/main/wiki/caff-controller.jpg)
 
+![User-Controller](https://github.com/Pr1styu/SUDOku/blob/main/wiki/user-controller.jpg)
 ## Adatmodell
 
 # CAFF Feldolgozó
