@@ -55,3 +55,10 @@ CAFF fájlok böngészése oldal:
 URL: http://localhost:4200/addcaff  
 CAFF fájlok feltöltése oldal:  
 <br /><img src="https://user-images.githubusercontent.com/32219422/144764518-9a9f4f90-1faa-4240-9793-69ae02533895.png" width="800"><br /><br />
+
+## Funkciók tesztelése adminként
+* Profil módosítás (teljes név hozzáadása): SIKERES  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144764751-20f15604-a39c-4c32-b269-35989c61449c.png" width="300">
+<br /><img src="https://user-images.githubusercontent.com/32219422/144764804-44f93335-cd5b-4702-bbad-a1c8f0fbb893.png" width="800"><br /><br />
+* Profil módosítás (névváltás): SIKERES  
+* Profil módosítás (email csere): SIKERES  
