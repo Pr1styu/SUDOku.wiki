@@ -1,7 +1,7 @@
 # Fejlesztési metodológia
 
 # Architektúra
-
+![Architektúra](https://github.com/Pr1styu/SUDOku/blob/main/wiki/arch.drawio.png)
 # Rétegezés
 
 # REST API
