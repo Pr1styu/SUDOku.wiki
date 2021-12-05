@@ -109,22 +109,22 @@ A tesztek működéséhez írtunk egy init blokkot, ami előkészíti az adatbá
 Mindenekelőtt egy törléssel indítunk, hogy az egyes tesztek végeredményei ne befolyásolják a többi tesztet, majd hozzáadunk 3 tesztfájlt a repository-hoz.
 
 #### Tesztek
-  1. testFindByName: ellenőrizzük, hogy névre történő szűrés esetén a megfelelő rekordot adja vissza.
-  1. testFindAll: megnézzük, hogy a `findAll()` visszaadja-e mindhárom tesztadatot.
-  1. testRemove: megvizsgáljuk, hogy törlés után eltűnik-e az elem.
-  1. testInsert: új rekord beszúrása esetén eggyel hosszabb listánk kell, hogy legyen.
-  1. testFindByMetadata: metadatára való szűrés esetén mindegyik rekordot vissza kell kapnunk.
+  1. *testFindByName()*: ellenőrizzük, hogy névre történő szűrés esetén a megfelelő rekordot adja vissza.
+  1. *testFindAll()*: megnézzük, hogy a `findAll()` visszaadja-e mindhárom tesztadatot.
+  1. *testRemove()*: megvizsgáljuk, hogy törlés után eltűnik-e az elem.
+  1. *testInsert()*: új rekord beszúrása esetén eggyel hosszabb listánk kell, hogy legyen.
+  1. *testFindByMetadata()*: metadatára való szűrés esetén mindegyik rekordot vissza kell kapnunk.
 
 ### CommentRepositoryTest
 #### Inicializáció
 Itt is szükség volt egy minimális repo előkészítésre néhány kommenttel és CAFF fájllal.
 
 #### Tesztek
-  1. testFindByText: ellenőrizzük, hogy `text` attribútumra történő szűrés esetén a megfelelő rekordot adja vissza.
-  1. testFindAll: megnézzük, hogy a `findAll()` visszaadja-e mindhárom tesztadatot.
-  1. testRemove: megvizsgáljuk, hogy törlés után eltűnik-e az elem.
-  1. testInsert: új rekord beszúrása esetén eggyel hosszabb listánk kell, hogy legyen.
-  1. testFindAllByCaffFileId: megnézzük, hogy a hozzárendelt CAFF id-k alapján visszakapjuk-e az összes hozzárendelt kommentet.
+  1. *testFindByText()*: ellenőrizzük, hogy `text` attribútumra történő szűrés esetén a megfelelő rekordot adja vissza.
+  1. *testFindAll()*: megnézzük, hogy a `findAll()` visszaadja-e mindhárom tesztadatot.
+  1. *testRemove()*: megvizsgáljuk, hogy törlés után eltűnik-e az elem.
+  1. *testInsert()*: új rekord beszúrása esetén eggyel hosszabb listánk kell, hogy legyen.
+  1. *testFindAllByCaffFileId()*: megnézzük, hogy a hozzárendelt CAFF id-k alapján visszakapjuk-e az összes hozzárendelt kommentet.
 
 ### CAFFServiceTest
 #### Inicializáció
@@ -133,15 +133,15 @@ Mivel feljebb ugrottunk egy réteget, itt már a repository-t lehet mockolni, í
 A repository mockoláson kívül történik még itt egy fontos ellenőrzés is, mégpedig a `CaffProcessor` tesztelése. Funkciójánál fogva úgy éreztük, hogy tökéletesen meg tudunk győződni a helyes működésről azáltal, hogy a metaadatokat vizsgáljuk meg, hogy helyesen parse-olta-e. Ha itt a feldolgozás bármely szakaszán hiba lépne fel, a teszt automatikusan elbukna, pl. egy helytelen JSON formátumtól.
 
 #### Tesztek
-  1. testFindById: id alapján történő lekérdezéshez ellenőrizzük, hogy a megfelelő adatot kapjuk-e vissza.
-  1. testMetaData: lekérdezzük az egyik CAFF fájlt, és megnézzük, hogy a megfelelő metaadatok vannak-e benne. Az ellenőrzéshez lista helyett halmazt használunk, mert a sorrendiség nem fontos ebben a kérdésben.
-  1. testCRUD: ebben a tesztben az alapvető CRUD műveleteket teszteljük, azaz létrehozunk és lementünk egy új fájlt, vagy törlünk bizonyos elemeket.
-  1. testSearchByMetaData: metaadat alapján kérdezünk le CAFF fájlokat, és ellenőrizzük, hogy visszakapjuk-e az összeset (mivel a tesztfájlok mindegyike ugyanazzal a metadata résszel rendelkezik).
-  1. shouldDeleteOwnFileAsAdmin: adminként próbálunk saját fájlt törölni. A műveletnek sikeresnek kell lennie.
-  1. shouldDeleteOthersFileAsAdmin: adminként mások fájljait is tudnunk kell törölni.
-  1. shouldDeleteOwnFile: most nem admin szerepkörrel törlünk fájlt, s mivel a sajátunk az, így ennek is mennie kell.
-  1. shouldFailOnDeleteOthersFile: nem adminként mások fájljait nem tudjuk törölni.
-  1. shouldThrowCaffFileNotFoundException: ha olyan id-val akarunk CAFF fájlt törölni, amivel nincs egy se lementve, `CaffFileNotFoundException`t kell kapnunk.
+  1. *testFindById()*: id alapján történő lekérdezéshez ellenőrizzük, hogy a megfelelő adatot kapjuk-e vissza.
+  1. *testMetaData()*: lekérdezzük az egyik CAFF fájlt, és megnézzük, hogy a megfelelő metaadatok vannak-e benne. Az ellenőrzéshez lista helyett halmazt használunk, mert a sorrendiség nem fontos ebben a kérdésben.
+  1. *testCRUD()*: ebben a tesztben az alapvető CRUD műveleteket teszteljük, azaz létrehozunk és lementünk egy új fájlt, vagy törlünk bizonyos elemeket.
+  1. *testSearchByMetaData()*: metaadat alapján kérdezünk le CAFF fájlokat, és ellenőrizzük, hogy visszakapjuk-e az összeset (mivel a tesztfájlok mindegyike ugyanazzal a metadata résszel rendelkezik).
+  1. *shouldDeleteOwnFileAsAdmin()*: adminként próbálunk saját fájlt törölni. A műveletnek sikeresnek kell lennie.
+  1. *shouldDeleteOthersFileAsAdmin()*: adminként mások fájljait is tudnunk kell törölni.
+  1. *shouldDeleteOwnFile()*: most nem admin szerepkörrel törlünk fájlt, s mivel a sajátunk az, így ennek is mennie kell.
+  1. *shouldFailOnDeleteOthersFile()*: nem adminként mások fájljait nem tudjuk törölni.
+  1. *shouldThrowCaffFileNotFoundException()*: ha olyan id-val akarunk CAFF fájlt törölni, amivel nincs egy se lementve, `CaffFileNotFoundException`t kell kapnunk.
 
 ### CommentServiceTest
 #### Inicializáció
@@ -150,27 +150,27 @@ A CAFFService-hez hasonlatosan itt is mockoljuk azokat a funkcionalitásokat, me
 Ez esetben nemcsak a `CommentRepository`-t, hanem a `CAFFRepository`-t is mockolnunk kell, mert mindkettőre épít a `CommentService`. Itt az alap teszt CAFF fájlokkal mockoltuk be a `CAFFRepository`-t, és mellette felvettünk 3 kommentet a `CommentRepository`-ban az első CAFF-hoz.
 
 #### Tesztek
-  1. testGetAllCommentsForCaffFile: itt az 1. CAFF fájlhoz vissza kell kapnunk az összes kommentet (3 db), viszont bármi egyéb id esetén üres listát kapunk.
-  1. testAddCommentToCaffFile: a komment hozzáadásnak sikeresnek kell lennie.
-  1. testTryAddCommentToNonExistingCaffFile: nem létező id-hez nem tudunk kommentet adni, ekkor a service hamissal tér vissza.
+  1. *testGetAllCommentsForCaffFile()*: itt az 1. CAFF fájlhoz vissza kell kapnunk az összes kommentet (3 db), viszont bármi egyéb id esetén üres listát kapunk.
+  1. *testAddCommentToCaffFile()*: a komment hozzáadásnak sikeresnek kell lennie.
+  1. *testTryAddCommentToNonExistingCaffFile()*: nem létező id-hez nem tudunk kommentet adni, ekkor a service hamissal tér vissza.
 
 ### CAFFControllerTest
 Controller szinten már a service-eket is mockolva használjuk, viszont a HTTP hívások valódiak lesznek.
 
 #### Tesztek
-  1. shouldListAllFiles: a `CAFFService`-nél mockoljuk hogy a releváns metódusa milyen CAFF listát adjon vissza, majd meghívjuk erre a végpontot.
-  1. shouldReturnCaffById: a service-ben mockoljuk az entitást, melyet az API végpont ezután vissza is ad, ha a megfelelő id-val hívjuk.
-  1. should404WhenMissingFile: nem létező CAFF fájl azonosító esetén 404 errort várunk a Controllertől.
-  1. shouldReturnBadRequestForUpload: ebben a tesztben szándékosan nem mockoljuk a mentést a service-ben, és ennek megfelelően az API-tól bad requestet várunk.
-  1. shouldUploadSuccessfully: az előző teszttel ellentétben itt megtörténik a mock, ezért sikeresnek kell lennie az API hívásnak is, azaz HTTP 201-et kell kapnunk.
-  1. shouldDownloadCaff: a megfelelő CAFF fájl mockolása után sikeres letöltést kell tudnunk végrehajtani.
-  1. shouldDeleteFileAsAdmin: adminként bármilyen fájl törlését végre kell tudnunk hajtani.
-  1. shouldDeleteOwnFile: admin szerepkör nélkül a saját fájlunkat tudnunk kell törölni. Ehhez beállítottuk a megfelelő id-t a tulajdonviszonyokhoz.
-  1. shouldFailOnDeleteOthersFile: mások fájljait nem törölhetjük, ha nem vagyunk adminok.
-  1. shouldReturnCaffByMetadata: metaadattal történő szűrés esetén vissza kell kapnunk a `CAFFService`-től az előzetesen bemockolt 3 tesztfájlt.
-  1. shouldReturnCommentsForCaffFile: itt a `CommentServiceTest`-hez hasonlóan az 1. CAFF-hoz bemockoltunk 3 kommentet. Ezeket vissza kell kapnunk az API-tól.
-  1. shouldAddCommentSuccessfully: authentikált felhasználó tud kommentet fűzni a CAFF fájlokhoz.
-  1. shouldReturnNotFoundWhenAddingComment: nem található CAFF fájl id esetén a kommentlekérdezés is 404-et fog adni.
+  1. *shouldListAllFiles()*: a `CAFFService`-nél mockoljuk hogy a releváns metódusa milyen CAFF listát adjon vissza, majd meghívjuk erre a végpontot.
+  1. *shouldReturnCaffById()*: a service-ben mockoljuk az entitást, melyet az API végpont ezután vissza is ad, ha a megfelelő id-val hívjuk.
+  1. *should404WhenMissingFile()*: nem létező CAFF fájl azonosító esetén 404 errort várunk a Controllertől.
+  1. *shouldReturnBadRequestForUpload()*: ebben a tesztben szándékosan nem mockoljuk a mentést a service-ben, és ennek megfelelően az API-tól bad requestet várunk.
+  1. *shouldUploadSuccessfully()*: az előző teszttel ellentétben itt megtörténik a mock, ezért sikeresnek kell lennie az API hívásnak is, azaz HTTP 201-et kell kapnunk.
+  1. *shouldDownloadCaff()*: a megfelelő CAFF fájl mockolása után sikeres letöltést kell tudnunk végrehajtani.
+  1. *shouldDeleteFileAsAdmin()*: adminként bármilyen fájl törlését végre kell tudnunk hajtani.
+  1. *shouldDeleteOwnFile()*: admin szerepkör nélkül a saját fájlunkat tudnunk kell törölni. Ehhez beállítottuk a megfelelő id-t a tulajdonviszonyokhoz.
+  1. *shouldFailOnDeleteOthersFile()*: mások fájljait nem törölhetjük, ha nem vagyunk adminok.
+  1. *shouldReturnCaffByMetadata()*: metaadattal történő szűrés esetén vissza kell kapnunk a `CAFFService`-től az előzetesen bemockolt 3 tesztfájlt.
+  1. *shouldReturnCommentsForCaffFile()*: itt a `CommentServiceTest`-hez hasonlóan az 1. CAFF-hoz bemockoltunk 3 kommentet. Ezeket vissza kell kapnunk az API-tól.
+  1. *shouldAddCommentSuccessfully()*: authentikált felhasználó tud kommentet fűzni a CAFF fájlokhoz.
+  1. *shouldReturnNotFoundWhenAddingComment()*: nem található CAFF fájl id esetén a kommentlekérdezés is 404-et fog adni.
 
 ## Auth Server
 ### UserRepositoryTest
@@ -178,10 +178,10 @@ Controller szinten már a service-eket is mockolva használjuk, viszont a HTTP h
 Ahogy a korábbi repository teszteknél is, itt is előkészítettük az adatbázist 2 userrel.
 
 #### Tesztek
-  1. testFindByUsername: ellenőrizzük, hogy felhasználónévre történő szűrés esetén a megfelelő usert adja-e vissza.
-  1. testFindAll: megnézzük, hogy a `findAll()` visszaadja-e mindkét felhasználót.
-  1. testRemove: megvizsgáljuk, hogy törlés után csak 1 felhasználónk marad.
-  1. testInsert: új felhasználó felvétele esetén 3-an kell, hogy legyenek.
+  1. *testFindByUsername()*: ellenőrizzük, hogy felhasználónévre történő szűrés esetén a megfelelő usert adja-e vissza.
+  1. *testFindAll()*: megnézzük, hogy a `findAll()` visszaadja-e mindkét felhasználót.
+  1. *testRemove()*: megvizsgáljuk, hogy törlés után csak 1 felhasználónk marad.
+  1. *testInsert()*: új felhasználó felvétele esetén 3-an kell, hogy legyenek.
 
 ## TestSecurityConfig
 Ahhoz, hogy a biztonsági követelményeink ne szabjanak gátat a tesztelésnek, egy konfigurációs osztály segítségével biztosítottuk, hogy lehessen authentikált felhasználókat mockolni a tesztekben, lehessen azonosítót csatolni hozzájuk és össze lehessen kötni a mockolt id-kat `UserRole`-okkal. Ezen felül a szükséges esetekben JWT-t is tudunk csatolni a HTTP kérések headerjei közé, hogy ne kapjunk 403 HTTP státuszt.
