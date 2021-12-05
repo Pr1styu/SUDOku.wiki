@@ -90,7 +90,8 @@ CAFF fájlok feltöltése oldal:
 * Komment hozzáadása: SIKERES  
 * Keresés a fájlok között: SIKERES  
 * Saját fájl törlése: SIKERES  
-* Nem saját fájl törlése: SIKERES  
+* Nem saját fájl törlése (nem engedélyezett): SIKERES  
+<br /><img src="https://user-images.githubusercontent.com/32219422/144766351-6e535c3e-7c2b-4902-8217-85a6876cc924.png" width="300"><br /><br />
 * Fájl feltöltése: SIKERES  
 * Fájl letöltése: SIKERES  
 * Kép letöltése: SIKERES  
