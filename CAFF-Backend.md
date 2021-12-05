@@ -65,6 +65,7 @@ integrációjával lehet szabványos OAuth2 authorizációt és authentikációt
 A backendet alapos tesztelésnek vetettük alá, hogy minden egyes hibalehetőséget kiaknázhassunk. A teszteket úgy építettük fel, hogy a Repository-k szintjéről indulunk unit testekkel, utána teszteljük a Service-t, amiben a használt (már letesztelt) Repository mockolva van, végül pedig elérkezünk a Controller szintjére, ahol már a Service is mockolva van.
 
 A backend megfelelő működésének belátására a következő teszteket használtuk:
+
 ## CAFF Service
 ### CAFFRepositoryTest
 #### Inicializáció
@@ -78,12 +79,18 @@ Mindenekelőtt egy törléssel indítunk, hogy az egyes tesztek végeredményei 
   1. testRemove: megvizsgáljuk, hogy törlés után eltűnik-e az elem.
   1. testInsert: új rekord beszúrása esetén eggyel hosszabb listánk kell, hogy legyen.
   1. testFindByMetadata: metadatára való szűrés esetén mindegyik rekordot vissza kell kapnunk.
+
 ### CommentRepositoryTest
-  1. testFindByText
-  1. testFindAll
-  1. testRemove
-  1. testInsert
-  1. testFindAllByCaffFileId
+#### Inicializáció
+Itt is szükség volt egy minimális repo előkészítésre néhány kommenttel és CAFF fájllal.
+
+#### Tesztek
+  1. testFindByText: ellenőrizzük, hogy `text` attribútumra történő szűrés esetén a megfelelő rekordot adja vissza.
+  1. testFindAll: megnézzük, hogy a `findAll()` visszaadja-e mindhárom tesztadatot.
+  1. testRemove: megvizsgáljuk, hogy törlés után eltűnik-e az elem.
+  1. testInsert: új rekord beszúrása esetén eggyel hosszabb listánk kell, hogy legyen.
+  1. testFindAllByCaffFileId: megnézzük, hogy a hozzárendelt CAFF id-k alapján visszakapjuk-e az összes hozzárendelt kommentet.
+
 ### CAFFServiceTest
   1. testFindById
   1. testMetaData
