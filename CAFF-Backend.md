@@ -134,7 +134,7 @@ Itt is szükség volt egy minimális repo előkészítésre néhány kommenttel 
 
 A CAFF-Service lefedettsége 75%, ám ebben vannak konfigurációs osztályok, amik nélkül ez az érték nagyobb.
 
-Az authorizációs szerver tesztelése az erőforrás szerver és a frontend segítségével történt. Az authorizációs szerver egy szabványos megoldás, így annak a külön egység tesztelése nem volt cél.
+Az authorizációs szerver tesztelése az erőforrás szerver és a frontend segítségével történt. Az authorizációs szerver egy szabványos megoldás, így annak  tesztelése a Spring Auhtorization Server projektben a könyvtár készítői által már el lett végezve.
 
 ## Sonarqube
 
