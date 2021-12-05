@@ -127,19 +127,33 @@ Itt is szükség volt egy minimális repo előkészítésre néhány kommenttel 
   1. testFindAllByCaffFileId: megnézzük, hogy a hozzárendelt CAFF id-k alapján visszakapjuk-e az összes hozzárendelt kommentet.
 
 ### CAFFServiceTest
-  1. testFindById
-  1. testMetaData
-  1. testCRUD
-  1. testSearchByMetaData
-  1. shouldDeleteOwnFileAsAdmin
-  1. shouldDeleteOthersFileAsAdmin
-  1. shouldDeleteOwnFile
-  1. shouldFailOnDeleteOthersFile
-  1. shouldThrowCaffFileNotFoundException
+#### Inicializáció
+Mivel feljebb ugrottunk egy réteget, itt már a repository-t lehet mockolni, így egy hosszasabb előkészítő metódust írtunk, ami az összes tesztet felkészíti a különböző service hívásokra. Itt több különböző mérető CAFF listát is kellett készíteniünk az adatmanipulációs lekérdezések miatt.
+
+A repository mockoláson kívül történik még itt egy fontos ellenőrzés is, mégpedig a `CaffProcessor` tesztelése. Funkciójánál fogva úgy éreztük, hogy tökéletesen meg tudunk győződni a helyes működésről azáltal, hogy a metaadatokat vizsgáljuk meg, hogy helyesen parse-olta-e. Ha itt a feldolgozás bármely szakaszán hiba lépne fel, a teszt automatikusan elbukna, pl. egy helytelen JSON formátumtól.
+
+#### Tesztek
+  1. testFindById: id alapján történő lekérdezéshez ellenőrizzük, hogy a megfelelő adatot kapjuk-e vissza.
+  1. testMetaData: lekérdezzük az egyik CAFF fájlt, és megnézzük, hogy a megfelelő metaadatok vannak-e benne. Az ellenőrzéshez lista helyett halmazt használunk, mert a sorrendiség nem fontos ebben a kérdésben.
+  1. testCRUD: ebben a tesztben az alapvető CRUD műveleteket teszteljük, azaz létrehozunk és lementünk egy új fájlt, vagy törlünk bizonyos elemeket.
+  1. testSearchByMetaData: metaadat alapján kérdezünk le CAFF fájlokat, és ellenőrizzük, hogy visszakapjuk-e az összeset (mivel a tesztfájlok mindegyike ugyanazzal a metadata résszel rendelkezik).
+  1. shouldDeleteOwnFileAsAdmin: adminként próbálunk saját fájlt törölni. A műveletnek sikeresnek kell lennie.
+  1. shouldDeleteOthersFileAsAdmin: adminként mások fájljait is tudnunk kell törölni.
+  1. shouldDeleteOwnFile: most nem admin szerepkörrel törlünk fájlt, s mivel a sajátunk az, így ennek is mennie kell.
+  1. shouldFailOnDeleteOthersFile: nem adminként mások fájljait nem tudjuk törölni.
+  1. shouldThrowCaffFileNotFoundException: ha olyan id-val akarunk CAFF fájlt törölni, amivel nincs egy se lementve, `CaffFileNotFoundException`t kell kapnunk.
+
 ### CommentServiceTest
-  1. testGetALlCommentsForCaffFile
-  1. testAddCommentToCaffFile
-  1. testTryAddCommentToNonExistingCaffFile
+#### Inicializáció
+A CAFFService-hez hasonlatosan itt is mockoljuk azokat a funkcionalitásokat, melyeket már teszteltünk a korábbi komponens-specifikus unit tesztekben.
+
+Ez esetben nemcsak a `CommentRepository`-t, hanem a `CAFFRepository`-t is mockolnunk kell, mert mindkettőre épít a `CommentService`. Itt az alap teszt CAFF fájlokkal mockoltuk be a `CAFFRepository`-t, és mellette felvettünk 3 kommentet a `CommentRepository`-ban az első CAFF-hoz.
+
+#### Tesztek
+  1. testGetALlCommentsForCaffFile: itt az 1. CAFF fájlhoz vissza kell kapnunk az összes kommentet (3 db), viszont bármi egyéb id esetén üres listát kapunk.
+  1. testAddCommentToCaffFile: a komment hozzáadásnak sikeresnek kell lennie.
+  1. testTryAddCommentToNonExistingCaffFile: nem létező id-hez nem tudunk kommentet adni, ekkor a service hamissal tér vissza.
+
 ### CAFFControllerTest
   1. shouldListAllFiles
   1. shouldReturnCaffById
